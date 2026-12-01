@@ -1,0 +1,19 @@
+# Kelda Kraft
+
+> Kelda Kraft gives small hydropower plants intelligent, real-time control. These pages show how to ask about your plants, sensors and readings from an AI assistant.
+
+Key facts:
+
+- Kelda Kraft is hosted; the product website is https://keldakraft.no.
+- An AI assistant connects to your Kelda Kraft MCP address, which ends in /mcp and is shown in Settings, AI assistants.
+- The assistant signs in as you and can only read what you may read.
+
+## Documentation Sets
+
+- [Abridged documentation](https://docs.keldakraft.no/llms-small.txt): a compact version of the documentation for Kelda Kraft, with non-essential content removed
+- [Complete documentation](https://docs.keldakraft.no/llms-full.txt): the full documentation for Kelda Kraft
+
+## Notes
+
+- The complete documentation includes all content from the official documentation
+- The content is automatically generated from the same source as the official documentation
