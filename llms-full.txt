@@ -78,8 +78,8 @@ Kelda Kraft can answer questions about your plants, sensors and vibration readin
 [Section titled “How it works”](#how-it-works)
 
 1. You add your Kelda Kraft address to the assistant, for example `https://app.keldakraft.no/mcp`.
-2. The assistant sends you to Kelda Kraft’s own sign-in service. You sign in with GitHub and choose the organization the assistant may use.
-3. The assistant receives a short-lived sign-in for that one organization, and renews it for as long as you let it.
+2. The assistant sends you to Kelda Kraft’s own sign-in service. You sign in with GitHub.
+3. The assistant receives a short-lived sign-in, and renews it for as long as you let it. It works in every organization you belong to.
 
 Nothing is pasted into the assistant and no password or key is stored in it. The sign-in is checked at Kelda Kraft’s edge before any request reaches the application, so a request without a valid sign-in never gets that far.
 
@@ -87,14 +87,14 @@ Nothing is pasted into the assistant and no password or key is stored in it. The
 
 [Section titled “One organization at a time”](#one-organization-at-a-time)
 
-A connection belongs to one organization. If you belong to several, you connect once for each and choose the organization at sign-in. A sign-in for one organization cannot read another.
+One connection serves every organization you belong to, one at a time. Every tool takes an optional `tenant` argument: the id of the organization to work in. Leave it out if you belong to only one. If you belong to several and name none, the call is refused and lists them. Naming an organization you are not a member of is refused too, and every result says which organization served it.
 
 ## Before you start
 
 [Section titled “Before you start”](#before-you-start)
 
 * Ask whoever runs your Kelda Kraft to turn on AI assistant access (they follow [Hooking up the sign-in service](/mcp/hosting-identity/)). Settings, then AI assistants, shows the addresses to use once it is on.
-* You must be a member of the organization you choose.
+* You must be a member of an organization to work in it.
 
 ## Set up your assistant
 
@@ -126,7 +126,7 @@ You need your Kelda Kraft MCP address from Settings, AI assistants. It ends in `
 claude mcp add --transport http kelda-kraft https://app.keldakraft.no/mcp
 ```
 
-Then run `/mcp` inside Claude Code, choose `kelda-kraft`, and select **Authenticate**. A browser opens at the Kelda Kraft sign-in. Sign in, choose the organization, and approve. Claude Code stores and renews the sign-in itself.
+Then run `/mcp` inside Claude Code, choose `kelda-kraft`, and select **Authenticate**. A browser opens at the Kelda Kraft sign-in. Sign in and approve. Claude Code stores and renews the sign-in itself.
 
 Connect once for each organization. Give each its own name, for example `kelda-kraft-north` and `kelda-kraft-south`. A connection cannot change its organization; to move between them, use the other connection. Ask “Which organizations am I in?” and the assistant calls `list_organizations`.
 
@@ -145,7 +145,7 @@ The `kelda-kraft` plugin adds the same server. Set `KELDA_KRAFT_MCP_URL` to your
 
 [Section titled “Claude Desktop and claude.ai”](#claude-desktop-and-claudeai)
 
-Add a custom connector (Settings, Connectors, Add custom connector) with your MCP address. Claude opens the Kelda Kraft sign-in. Choose the organization and approve.
+Add a custom connector (Settings, Connectors, Add custom connector) with your MCP address. Claude opens the Kelda Kraft sign-in. Approve.
 
 Which Claude plans allow custom connectors is decided by Anthropic and can change. If your plan does not offer them, use Claude Code.
 
@@ -180,7 +180,7 @@ Then sign in:
 codex mcp login kelda-kraft
 ```
 
-A browser opens at the Kelda Kraft sign-in. Sign in, choose the organization, and approve. Codex stores and renews the sign-in.
+A browser opens at the Kelda Kraft sign-in. Sign in and approve. Codex stores and renews the sign-in.
 
 Connect once for each organization, with a different server name for each.
 
@@ -330,7 +330,7 @@ Or add it by hand to `~/.pi/agent/mcp.json`, or to `.pi/mcp.json` in a trusted p
 }
 ```
 
-A browser opens at the Kelda Kraft sign-in. Sign in, choose the organization, and approve. The adapter stores and renews the sign-in. Nothing secret is in the file.
+A browser opens at the Kelda Kraft sign-in. Sign in and approve. The adapter stores and renews the sign-in. Nothing secret is in the file.
 
 Connect once for each organization, with a different server name for each, for example `kelda-kraft-north` and `kelda-kraft-south`.
 
@@ -365,8 +365,8 @@ The sign-in is checked at Kelda Kraft’s edge, before the request reaches the a
 | Tool                     | Returns                                                                                                                                         |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | `get_organization`       | Organization name and the number of plants and sensors                                                                                          |
-| `list_organizations`     | The organizations you belong to, which one this connection is for, and a browser link to choose each                                            |
-| `switch_organization`    | Checks that you belong to the organization you name and explains how to connect for it. It never changes this connection.                       |
+| `list_organizations`     | The organizations you belong to, which one this call worked in, and a browser link to choose each                                               |
+| `switch_organization`    | Checks that you belong to the organization you name and tells you to pass it as `tenant`. This server keeps no default, so nothing is switched. |
 | `get_system_status`      | Whether sensors are reporting, per plant: how many report now, which are silent and when each last reported                                     |
 | `list_plants`            | Plants with the MAC addresses of their sensors                                                                                                  |
 | `get_latest_readings`    | Latest velocity RMS in mm/s per sensor (x, y, z and resultant), for sensors that reported in the last day                                       |
@@ -378,6 +378,7 @@ The sign-in is checked at Kelda Kraft’s edge, before the request reaches the a
 
 Parameters:
 
+* `tenant` (optional on every tool): the id of the organization to work in. A call that names an organization you are not a member of is refused with `not_a_member`, an invalid id with `unknown_organization`, and no organization when you belong to several with `choose_organization`. Each lists the ones you can use.
 * `organization` (required on `switch_organization`): the name or id of one of your organizations, as `list_organizations` returns it. An organization you are not a member of returns an error.
 * `plant` (optional on `get_latest_readings`, `get_velocity_trend`, `show_velocity_chart` and `show_live_vibration`): a plant name, not case-sensitive, or a plant id. An unknown plant returns an error. It never returns another organization’s plant.
 * `minutes` (optional on `get_velocity_trend`, `show_velocity_chart` and `show_live_vibration`): from 1 to 1440. The default is 60, and 10 for `show_live_vibration`.
@@ -386,7 +387,7 @@ Parameters:
 
 [Section titled “Organizations”](#organizations)
 
-A connection is signed in for one organization and cannot change it, so `switch_organization` changes nothing. It returns `switched: false` with the steps to take: add the server again under another name and choose the other organization when you sign in. The organizations are found from the identity the sign-in carries. If the sign-in does not carry it, `list_organizations` returns only the organization of this connection.
+The server keeps no default organization, so `switch_organization` changes nothing. It returns `switched: false` after checking you belong to the organization, with the id to pass as `tenant`. The organizations are found from the identity the sign-in carries. If the sign-in does not carry it, `list_organizations` returns only the organization the call worked in. Every result names the organization that served it in its `organization` metadata.
 
 ### System status
 
@@ -413,11 +414,11 @@ A view carries no data of its own and loads nothing from outside: the host hands
 
 [Section titled “Status codes”](#status-codes)
 
-| Code | Meaning                                                                               | What to do                                                                      |
-| ---- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| 401  | No valid sign-in. The response does not say why.                                      | Sign in again from the assistant. See [Troubleshooting](/mcp/troubleshooting/). |
-| 403  | The sign-in is valid but is not for an organization you belong to.                    | Connect again and choose an organization you are a member of.                   |
-| 404  | The assistant connection is turned off on this installation, or the address is wrong. | Check the address under Settings, AI assistants.                                |
+| Code | Meaning                                                                                                 | What to do                                                                      |
+| ---- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| 401  | No valid sign-in. The response does not say why.                                                        | Sign in again from the assistant. See [Troubleshooting](/mcp/troubleshooting/). |
+| 403  | The sign-in is valid but the call named an organization you are not a member of, or you belong to none. | Pass one of the organizations the error lists as `tenant`.                      |
+| 404  | The assistant connection is turned off on this installation, or the address is wrong.                   | Check the address under Settings, AI assistants.                                |
 
 A 401 carries a `WWW-Authenticate: Bearer` header with a `resource_metadata` address. An assistant that supports MCP authorization follows it to the sign-in service on its own.
 
@@ -447,7 +448,7 @@ There is no valid sign-in. Kelda Kraft gives the same answer whatever the cause.
 
 [Section titled “403”](#403)
 
-The sign-in is valid, but you are not a member of the organization you chose. Connect again and choose an organization you belong to.
+The sign-in is valid, but you are not a member of any organization, or the call named one you are not in (`not_a_member`). Pass the id of one of the organizations the error lists as `tenant`.
 
 ## 404
 
@@ -459,9 +460,9 @@ The address is wrong, or assistants are not turned on for this installation. Cop
 
 [Section titled “The wrong organization”](#the-wrong-organization)
 
-A connection belongs to the organization chosen at sign-in, and nothing the assistant calls can change it. Ask the assistant which organizations you are in (`list_organizations`) and which one the connection is for. To use another, add a second connection under a different name and choose that organization when you sign in. `switch_organization` explains this and changes nothing.
+A call works in the organization it names in its `tenant` argument. Ask the assistant which organizations you are in (`list_organizations`), then have it pass the id as `tenant`. Every result says which organization served it. `switch_organization` checks membership and changes nothing, because no default is kept.
 
-If `list_organizations` shows only one organization although you belong to several, the sign-in did not carry your GitHub identity. The other organizations cannot be listed, but connecting again and choosing one still works.
+If `list_organizations` shows only one organization although you belong to several, the sign-in did not carry your GitHub identity, so the others cannot be listed or entered. Connect again.
 
 ## Sensors look silent
 
@@ -562,6 +563,6 @@ The screenshots on this page show sample plants and readings. Your assistant sho
 * **It only shows.** A view does not call a tool, send a message or change anything. Kelda Kraft offers no tool that changes a plant, a sensor or a setting.
 * **It carries no data of its own.** The assistant hands the view the result of the tool call that opened it. The view does not fetch anything, and the assistant’s sandbox blocks every address it might try.
 * **It follows your assistant’s theme.** In a dark assistant the view is dark.
-* **It shows one organization.** A view shows what the connection’s organization has, the same as every tool. See [one organization at a time](/mcp/#one-organization-at-a-time).
+* **It shows one organization.** A view shows what the organization of the call has, the same as every tool. See [one organization at a time](/mcp/#one-organization-at-a-time).
 
 If a view does not appear, see [Troubleshooting](/mcp/troubleshooting/#no-view-appears).

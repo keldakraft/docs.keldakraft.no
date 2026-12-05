@@ -102,11 +102,11 @@
 </tr>
 <tr>
 <td><code dir="auto">list_organizations</code></td>
-<td>The organizations you belong to, which one this connection is for, and a browser link to choose each</td>
+<td>The organizations you belong to, which one this call worked in, and a browser link to choose each</td>
 </tr>
 <tr>
 <td><code dir="auto">switch_organization</code></td>
-<td>Checks that you belong to the organization you name and explains how to connect for it. It never changes this connection.</td>
+<td>Checks that you belong to the organization you name and tells you to pass it as <code dir="auto">tenant</code>. This server keeps no default, so nothing is switched.</td>
 </tr>
 <tr>
 <td><code dir="auto">get_system_status</code></td>
@@ -144,12 +144,13 @@
 </table></div>
 <p>Parameters:</p>
 <ul>
+<li><code dir="auto">tenant</code> (optional on every tool): the id of the organization to work in. A call that names an organization you are not a member of is refused with <code dir="auto">not_a_member</code>, an invalid id with <code dir="auto">unknown_organization</code>, and no organization when you belong to several with <code dir="auto">choose_organization</code>. Each lists the ones you can use.</li>
 <li><code dir="auto">organization</code> (required on <code dir="auto">switch_organization</code>): the name or id of one of your organizations, as <code dir="auto">list_organizations</code> returns it. An organization you are not a member of returns an error.</li>
 <li><code dir="auto">plant</code> (optional on <code dir="auto">get_latest_readings</code>, <code dir="auto">get_velocity_trend</code>, <code dir="auto">show_velocity_chart</code> and <code dir="auto">show_live_vibration</code>): a plant name, not case-sensitive, or a plant id. An unknown plant returns an error. It never returns another organization’s plant.</li>
 <li><code dir="auto">minutes</code> (optional on <code dir="auto">get_velocity_trend</code>, <code dir="auto">show_velocity_chart</code> and <code dir="auto">show_live_vibration</code>): from 1 to 1440. The default is 60, and 10 for <code dir="auto">show_live_vibration</code>.</li>
 </ul>
 <div class="sl-heading-wrapper level-h3"><h3 id="organizations">Organizations</h3><a class="sl-anchor-link" href="#organizations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Organizations”</span></a></div>
-<p>A connection is signed in for one organization and cannot change it, so <code dir="auto">switch_organization</code> changes nothing. It returns <code dir="auto">switched: false</code> with the steps to take: add the server again under another name and choose the other organization when you sign in. The organizations are found from the identity the sign-in carries. If the sign-in does not carry it, <code dir="auto">list_organizations</code> returns only the organization of this connection.</p>
+<p>The server keeps no default organization, so <code dir="auto">switch_organization</code> changes nothing. It returns <code dir="auto">switched: false</code> after checking you belong to the organization, with the id to pass as <code dir="auto">tenant</code>. The organizations are found from the identity the sign-in carries. If the sign-in does not carry it, <code dir="auto">list_organizations</code> returns only the organization the call worked in. Every result names the organization that served it in its <code dir="auto">organization</code> metadata.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="system-status">System status</h3><a class="sl-anchor-link" href="#system-status"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “System status”</span></a></div>
 <p>A sensor is reporting when its newest reading is at most 10 minutes old. A sensor with no reading in the last day has no last-reported time and is listed as silent.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="views">Views</h3><a class="sl-anchor-link" href="#views"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Views”</span></a></div>
@@ -198,8 +199,8 @@
 </tr>
 <tr>
 <td>403</td>
-<td>The sign-in is valid but is not for an organization you belong to.</td>
-<td>Connect again and choose an organization you are a member of.</td>
+<td>The sign-in is valid but the call named an organization you are not a member of, or you belong to none.</td>
+<td>Pass one of the organizations the error lists as <code dir="auto">tenant</code>.</td>
 </tr>
 <tr>
 <td>404</td>
