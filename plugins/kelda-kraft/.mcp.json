@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "kelda-kraft": {
+      "type": "http",
+      "url": "${KELDA_KRAFT_MCP_URL}"
+    }
+  }
+}

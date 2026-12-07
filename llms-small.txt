@@ -28,7 +28,7 @@ claude mcp add --transport http kelda-kraft https://app.keldakraft.no/mcp
 ```
  Then run `/mcp` inside Claude Code, choose `kelda-kraft`, and select **Authenticate**. A browser opens at the Kelda Kraft sign-in. Sign in and approve. Claude Code stores and renews the sign-in itself. Connect once for each organization. Give each its own name, for example `kelda-kraft-north` and `kelda-kraft-south`. A connection cannot change its organization; to move between them, use the other connection. Ask “Which organizations am I in?” and the assistant calls `list_organizations`. ### From the plugin marketplace [Section titled “From the plugin marketplace”](#from-the-plugin-marketplace) The `kelda-kraft` plugin adds the same server. Set `KELDA_KRAFT_MCP_URL` to your address first, then install the plugin and authenticate as above. 
 ```text
-/plugin marketplace add <owner>/<repository>
+/plugin marketplace add keldakraft/docs.keldakraft.no
 /plugin install kelda-kraft@kelda-kraft
 ```
  ## Claude Desktop and claude.ai [Section titled “Claude Desktop and claude.ai”](#claude-desktop-and-claudeai) Add a custom connector (Settings, Connectors, Add custom connector) with your MCP address. Claude opens the Kelda Kraft sign-in. Approve. Which Claude plans allow custom connectors is decided by Anthropic and can change. If your plan does not offer them, use Claude Code. ## Check it works [Section titled “Check it works”](#check-it-works) Ask: “Which plants does my organization have?” The assistant calls `get_organization` and `list_plants`. ## Disconnect [Section titled “Disconnect”](#disconnect) Remove the server in Claude (`claude mcp remove kelda-kraft`, or delete the connector). A sign-in that was already issued stops working within minutes, because it is short-lived.

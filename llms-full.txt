@@ -137,7 +137,7 @@ Connect once for each organization. Give each its own name, for example `kelda-k
 The `kelda-kraft` plugin adds the same server. Set `KELDA_KRAFT_MCP_URL` to your address first, then install the plugin and authenticate as above.
 
 ```text
-/plugin marketplace add <owner>/<repository>
+/plugin marketplace add keldakraft/docs.keldakraft.no
 /plugin install kelda-kraft@kelda-kraft
 ```
 

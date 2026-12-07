@@ -1,0 +1,8 @@
+{
+  "name": "kelda-kraft",
+  "version": "0.2.0",
+  "description": "Ask Claude about your Kelda Kraft plants, sensors and vibration readings. Read-only; you sign in at Kelda Kraft and choose the organization.",
+  "author": {
+    "name": "Kelda Kraft"
+  }
+}
