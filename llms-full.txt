@@ -87,7 +87,7 @@ Nothing is pasted into the assistant and no password or key is stored in it. The
 
 [Section titled “One organization at a time”](#one-organization-at-a-time)
 
-One connection serves every organization you belong to, one at a time. Every tool takes an optional `tenant` argument: the id of the organization to work in. Leave it out if you belong to only one. If you belong to several and name none, the call is refused and lists them. Naming an organization you are not a member of is refused too, and every result says which organization served it.
+One connection serves every organization you belong to, one at a time. The gateway chooses which one a request works in: the one the client names in an `X-Organization` header, otherwise your first organization by name. Naming an organization you are not a member of is refused, and every result says which organization served it.
 
 ## Before you start
 
@@ -366,7 +366,7 @@ The sign-in is checked at Kelda Kraft’s edge, before the request reaches the a
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | `get_organization`       | Organization name and the number of plants and sensors                                                                                          |
 | `list_organizations`     | The organizations you belong to, which one this call worked in, and a browser link to choose each                                               |
-| `switch_organization`    | Checks that you belong to the organization you name and tells you to pass it as `tenant`. This server keeps no default, so nothing is switched. |
+| `switch_organization`    | Checks that you belong to the organization you name and tells you to send it as the `X-Organization` header. Nothing is switched.               |
 | `get_system_status`      | Whether sensors are reporting, per plant: how many report now, which are silent and when each last reported                                     |
 | `list_plants`            | Plants with the MAC addresses of their sensors                                                                                                  |
 | `get_latest_readings`    | Latest velocity RMS in mm/s per sensor (x, y, z and resultant), for sensors that reported in the last day                                       |
@@ -378,7 +378,7 @@ The sign-in is checked at Kelda Kraft’s edge, before the request reaches the a
 
 Parameters:
 
-* `tenant` (optional on every tool): the id of the organization to work in. A call that names an organization you are not a member of is refused with `not_a_member`, an invalid id with `unknown_organization`, and no organization when you belong to several with `choose_organization`. Each lists the ones you can use.
+* `X-Organization` (an optional request header, not a tool argument): the id of the organization to work in. Without it a call works in your first organization by name. A call that names an organization you are not a member of is refused with `not_a_member`. Core lists the ones you can use when it refuses.
 * `organization` (required on `switch_organization`): the name or id of one of your organizations, as `list_organizations` returns it. An organization you are not a member of returns an error.
 * `plant` (optional on `get_latest_readings`, `get_velocity_trend`, `show_velocity_chart` and `show_live_vibration`): a plant name, not case-sensitive, or a plant id. An unknown plant returns an error. It never returns another organization’s plant.
 * `minutes` (optional on `get_velocity_trend`, `show_velocity_chart` and `show_live_vibration`): from 1 to 1440. The default is 60, and 10 for `show_live_vibration`.
@@ -387,7 +387,7 @@ Parameters:
 
 [Section titled “Organizations”](#organizations)
 
-The server keeps no default organization, so `switch_organization` changes nothing. It returns `switched: false` after checking you belong to the organization, with the id to pass as `tenant`. The organizations are found from the identity the sign-in carries. If the sign-in does not carry it, `list_organizations` returns only the organization the call worked in. Every result names the organization that served it in its `organization` metadata.
+`switch_organization` changes nothing. It returns `switched: false` after checking you belong to the organization, with the id to send as the `X-Organization` header. The organizations are found from the identity the sign-in carries. If the sign-in does not carry it, `list_organizations` returns only the organization the call worked in. Every result names the organization that served it in its `organization` metadata.
 
 ### System status
 
@@ -417,7 +417,7 @@ A view carries no data of its own and loads nothing from outside: the host hands
 | Code | Meaning                                                                                                 | What to do                                                                      |
 | ---- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | 401  | No valid sign-in. The response does not say why.                                                        | Sign in again from the assistant. See [Troubleshooting](/mcp/troubleshooting/). |
-| 403  | The sign-in is valid but the call named an organization you are not a member of, or you belong to none. | Pass one of the organizations the error lists as `tenant`.                      |
+| 403  | The sign-in is valid but the call named an organization you are not a member of, or you belong to none. | Send one of the organizations the error lists as the `X-Organization` header.   |
 | 404  | The assistant connection is turned off on this installation, or the address is wrong.                   | Check the address under Settings, AI assistants.                                |
 
 A 401 carries a `WWW-Authenticate: Bearer` header with a `resource_metadata` address. An assistant that supports MCP authorization follows it to the sign-in service on its own.
@@ -448,7 +448,7 @@ There is no valid sign-in. Kelda Kraft gives the same answer whatever the cause.
 
 [Section titled “403”](#403)
 
-The sign-in is valid, but you are not a member of any organization, or the call named one you are not in (`not_a_member`). Pass the id of one of the organizations the error lists as `tenant`.
+The sign-in is valid, but you are not a member of any organization, or the call named one you are not in (`not_a_member`). Send the id of one of the organizations the error lists as the `X-Organization` header.
 
 ## 404
 
@@ -460,7 +460,7 @@ The address is wrong, or assistants are not turned on for this installation. Cop
 
 [Section titled “The wrong organization”](#the-wrong-organization)
 
-A call works in the organization it names in its `tenant` argument. Ask the assistant which organizations you are in (`list_organizations`), then have it pass the id as `tenant`. Every result says which organization served it. `switch_organization` checks membership and changes nothing, because no default is kept.
+A call works in the organization named by the `X-Organization` header of its request, otherwise your first organization by name. Ask the assistant which organizations you are in (`list_organizations`), then set the header on a client entry for the one you want. Every result says which organization served it. `switch_organization` checks membership and changes nothing.
 
 If `list_organizations` shows only one organization although you belong to several, the sign-in did not carry your GitHub identity, so the others cannot be listed or entered. Connect again.
 
