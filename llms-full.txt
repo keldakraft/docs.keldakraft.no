@@ -249,7 +249,7 @@ pulumi config set identityAccountLookupKey --secret          # base64, at least 
 pulumi config set identitySecurityOwners "<github subject>,<github subject>"
 pulumi config set identityTrustedNetworks "<ingress CIDR>"
 pulumi config set assistantCallbackSecret --secret           # the shared secret, at least 32 characters
-pulumi config set authProxyImage <image 2.70.0>
+pulumi config set authProxyImage <image 2.73.0>
 ```
 
 `identityImage` defaults to `docker.io/cratis/identity:1.7.1`, which is public. `assistantIssuer` defaults to `https://<identityHost>/` and must equal it when Identity is deployed here. Setting `identityHost` turns AI assistant access on.
