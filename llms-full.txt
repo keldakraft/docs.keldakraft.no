@@ -374,7 +374,19 @@ The sign-in is checked at Kelda Kraft’s edge, before the request reaches the a
 | `show_velocity_chart`    | The same data as `get_velocity_trend`, linked to a chart view                                                                                   |
 | `show_live_vibration`    | Every sensor of your plants with its newest reading, whether it is reporting and a trace of the last minutes, linked to the Live vibration view |
 | `show_sensors_reporting` | The same data as `get_system_status`, linked to the Sensors reporting view                                                                      |
-| `show_plants_overview`   | The same data as `list_plants`, linked to the Plants overview view                                                                              |
+
+### Tools from modules
+
+[Section titled “Tools from modules”](#tools-from-modules)
+
+The tools above are offered in every organization. Each module your organization has switched on adds its own, and they appear in the tool list as the modules are deployed, with no change to Kelda Kraft itself. They only read, they work in the same organization as every other call, and they show you what the module shows you in the dashboard.
+
+| Tool                   | Offered by      | Returns                                                                                                                                           |
+| ---------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `show_plants_overview` | Plants overview | The plants you may see with how many sensors each has, linked to the Plants overview view                                                         |
+| `get_engine_results`   | Engine results  | The latest value of every indicator the analysis Engines found for each sensor, with level, quality and reason, linked to the Engine results view |
+
+A module’s tool takes the arguments the module declares, and nothing else: an argument it does not declare is refused. A list a module returns comes back as `items`. A list longer than 500 rows is cut, and the result then says `truncated` and the `total`. If a module is down the tool says so; the other tools keep working. See [Widgets in your assistant](/mcp/widgets/#modules-add-their-own).
 
 Parameters:
 
@@ -416,14 +428,14 @@ A sensor is reporting when its newest reading is at most 10 minutes old. A senso
 
 [Section titled “Views”](#views)
 
-The `show_` tools return data, and each points to a view an assistant that supports MCP Apps can draw in the conversation. [Widgets in your assistant](/mcp/widgets/) shows them. An assistant that does not support MCP Apps receives the data only.
+The `show_` tools, and the module tools that draw a widget, return data, and each points to a view an assistant that supports MCP Apps can draw in the conversation. [Widgets in your assistant](/mcp/widgets/) shows them. An assistant that does not support MCP Apps receives the data only.
 
 | Tool                     | View resource                            |
 | ------------------------ | ---------------------------------------- |
 | `show_live_vibration`    | `ui://keldakraft/live-vibration.html`    |
 | `show_sensors_reporting` | `ui://keldakraft/sensors-reporting.html` |
-| `show_plants_overview`   | `ui://keldakraft/plants-overview.html`   |
 | `show_velocity_chart`    | `ui://keldakraft/velocity-chart.html`    |
+| A module’s tool          | `ui://keldakraft/<module>/<view>.html`   |
 
 A view carries no data of its own and loads nothing from outside: the host hands it the tool result, and the host’s sandbox blocks every other address. Reading a view needs the same sign-in as a tool call.
 
@@ -498,7 +510,7 @@ If `list_organizations` shows only one organization although you belong to sever
 
 [Section titled “No view appears”](#no-view-appears)
 
-The `show_` tools (`show_live_vibration`, `show_sensors_reporting`, `show_plants_overview` and `show_velocity_chart`) always return the data. Drawing it as a [widget](/mcp/widgets/) needs an assistant that supports MCP Apps. Without that support the assistant describes the numbers instead.
+The `show_` tools (`show_live_vibration`, `show_sensors_reporting`, `show_plants_overview` and `show_velocity_chart`), and every module tool that draws a widget, always return the data. A tool from a module is missing when your organization has not switched that module on. Drawing it as a [widget](/mcp/widgets/) needs an assistant that supports MCP Apps. Without that support the assistant describes the numbers instead.
 
 If the assistant supports MCP Apps and still shows no widget, ask for the tool by name, for example “use show_live_vibration”. An assistant chooses its tools from your question, and a general question may be answered from a text tool.
 
@@ -528,14 +540,23 @@ This works in assistants that support MCP Apps, the part of the Model Context Pr
 
 Say what you want to see. The assistant picks the tool.
 
-| You ask                                   | Tool                     | Dashboard widget                       |
-| ----------------------------------------- | ------------------------ | -------------------------------------- |
-| “Show the live vibration of my plants.”   | `show_live_vibration`    | Live vibration                         |
-| “How many sensors are reporting?”         | `show_sensors_reporting` | Sensors reporting                      |
-| “Show my plants.”                         | `show_plants_overview`   | Plants overview                        |
-| “Chart the vibration over the last hour.” | `show_velocity_chart`    | none; a bar chart per sensor over time |
+| You ask                                      | Tool                     | Dashboard widget                       |
+| -------------------------------------------- | ------------------------ | -------------------------------------- |
+| “Show the live vibration of my plants.”      | `show_live_vibration`    | Live vibration                         |
+| “How many sensors are reporting?”            | `show_sensors_reporting` | Sensors reporting                      |
+| “Show my plants.”                            | `show_plants_overview`   | Plants overview (a module)             |
+| “What did the analysis find for my sensors?” | `get_engine_results`     | Engine results (a module)              |
+| “Chart the vibration over the last hour.”    | `show_velocity_chart`    | none; a bar chart per sensor over time |
 
 Every tool takes no more than a plant and a time window. [Tools and limits](/mcp/tools/) lists them.
+
+## Modules add their own
+
+[Section titled “Modules add their own”](#modules-add-their-own)
+
+The dashboard’s widgets come from modules, and so do the widgets in your assistant. A module that offers a tool and a view is found by your assistant the next time it asks what Kelda Kraft offers: nothing is installed in the assistant and Kelda Kraft is not deployed again. A module that is switched off for your organization, or that you may not use, offers nothing to your assistant, exactly as it is missing from your dashboard.
+
+Live vibration, Sensors reporting and the velocity chart are drawn from data the platform holds and are offered in every organization. Plants overview and Engine results come from their modules.
 
 ## Live vibration
 

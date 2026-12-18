@@ -1,0 +1,41 @@
+# Kelda Kraft for Claude
+
+Ask Claude about your wind turbine plants, sensors and vibration readings, and have it draw the dashboard's widgets in the conversation. You sign in at Kelda Kraft with your own account and work in one of your organizations at a time. Claude can only read: it cannot change a plant, a sensor or a setting.
+
+## What you need
+
+- A Kelda Kraft organization you are a member of.
+- The address of your Kelda Kraft MCP server, which ends in `/mcp`. It is shown in Kelda Kraft under Settings, AI assistants. In Claude Code, set it in `KELDA_KRAFT_MCP_URL` before you install this plugin.
+
+## What you can ask
+
+Start with "Which plants does my organization have?". What Claude can do follows the modules your organization has switched on, so the list below is what Kelda Kraft offers today, and an organization sees the part of it that its modules cover.
+
+### Every organization
+
+- `get_organization`: The organization this call works in: its name and how many plants and sensors it has. Start here.
+- `list_organizations`: The organizations you belong to, and which one this call worked in.
+- `switch_organization`: Check that you belong to another of your organizations and learn how to work in it. Nothing is switched: which organization a call works in is chosen before it reaches this server. Takes `organization`.
+- `get_system_status`: The state of the system for this organization: how many sensors are reporting right now, which are silent and when each last reported, per plant. Use it to answer whether everything is running.
+- `list_plants`: The plants of the organization, each with the MAC addresses of the sensors associated with it.
+- `get_latest_readings`: The most recent velocity RMS reading (mm/s, per axis and resultant) of each sensor that reported during the last day. Optionally for one plant, by name or id. Takes `plant` (optional).
+- `get_velocity_trend`: How the resultant velocity RMS (mm/s) of each sensor developed: average and peak per time bucket over the last minutes, up to 24 hours. Optionally for one plant, by name or id. Takes `plant` (optional), `minutes` (optional).
+- `show_velocity_chart`: Shows a chart of how the velocity RMS (mm/s) of each sensor developed, in the host's chat, when the host can display it. Also returns the data. Optionally for one plant, by name or id. Takes `plant` (optional), `minutes` (optional).
+- `show_live_vibration`: Shows the dashboard's Live vibration widget in the host's chat, when the host can display it: every sensor of the plants with its newest velocity RMS reading (mm/s, per axis and resultant), whether it is reporting, and a trace of the last minutes. Also returns the data. Optionally for one plant, by name or id. Takes `plant` (optional), `minutes` (optional).
+- `show_sensors_reporting`: Shows the dashboard's Sensors reporting widget in the host's chat, when the host can display it: how many sensors are reporting, per plant, and which are silent. Also returns the data, the same as get_system_status.
+
+### engine-results
+
+What the Engine modules found out about your sensors: the newest value of each indicator.
+
+- `get_engine_results`: The latest value of every indicator the analysis Engines found for each sensor of the organization, with its level, its quality and the reason when a value cannot be trusted. Shown in the host's chat when it can display it. Also returns the data.
+
+### plants-overview
+
+Your plants and how many sensors each one has.
+
+- `show_plants_overview`: Shows the dashboard's Plants overview widget in the host's chat, when the host can display it: the plants you may see with how many sensors each has. Also returns the data.
+
+## Privacy
+
+Claude receives only what you ask for, from the organization you are working in. Every call is made as you, and Kelda Kraft keeps a record of which tool was called and by whom, never the answer. See the Kelda Kraft documentation at https://docs.keldakraft.no/mcp/ for the sign-in, the limits and how to disconnect.
