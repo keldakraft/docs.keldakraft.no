@@ -348,13 +348,13 @@ Ask: “Which plants does my organization have?”
 
 [Section titled “Server”](#server)
 
-| Item         | Value                                                                                                                                                      |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Address      | `https://YOUR-ADDRESS/mcp`, shown under Settings, AI assistants                                                                                            |
-| Transport    | MCP streamable HTTP. Every request stands alone, with no session and no server-initiated messages.                                                         |
-| Sign-in      | OAuth 2.1 with authorization code and PKCE, at the Kelda Kraft sign-in service. The access token is short-lived and is sent in the `Authorization` header. |
-| Organization | One per sign-in. The sign-in names the organization you chose; a request cannot ask for another. To use another organization, connect again and choose it. |
-| Access       | The organization’s tools only read. The `fleet_` tools below can also change the Fleet manager’s requests and the routers’ upstreams.                      |
+| Item         | Value                                                                                                                                                                                                          |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Address      | `https://YOUR-ADDRESS/mcp`, shown under Settings, AI assistants                                                                                                                                                |
+| Transport    | MCP streamable HTTP. Every request stands alone, with no session and no server-initiated messages.                                                                                                             |
+| Sign-in      | OAuth 2.1 with authorization code and PKCE, at the Kelda Kraft sign-in service. The access token is short-lived and is sent in the `Authorization` header.                                                     |
+| Organization | One per sign-in. The sign-in names the organization you chose; a request cannot ask for another. To use another organization, connect again and choose it.                                                     |
+| Access       | The organization’s tools read and, for signed-in members, can write timeline notes and verdicts on warnings. The `fleet_` tools below can also change the Fleet manager’s requests and the routers’ upstreams. |
 
 The sign-in is checked at Kelda Kraft’s edge, before the request reaches the application. The application does not check credentials itself.
 
@@ -368,12 +368,24 @@ The sign-in is checked at Kelda Kraft’s edge, before the request reaches the a
 | `list_organizations`     | The organizations you belong to, which one this call worked in, and a browser link to choose each                                               |
 | `switch_organization`    | Checks that you belong to the organization you name and tells you to send it as the `X-Organization` header. Nothing is switched.               |
 | `get_system_status`      | Whether sensors are reporting, per plant: how many report now, which are silent and when each last reported                                     |
-| `list_plants`            | Plants with the MAC addresses of their sensors                                                                                                  |
+| `list_plants`            | Plants with their turbine unit names and ids and the MAC addresses of their sensors                                                             |
 | `get_latest_readings`    | Latest velocity RMS in mm/s per sensor (x, y, z and resultant), for sensors that reported in the last day                                       |
 | `get_velocity_trend`     | Average and peak resultant velocity per time bucket, about 100 buckets per sensor                                                               |
 | `show_velocity_chart`    | The same data as `get_velocity_trend`, linked to a chart view                                                                                   |
 | `show_live_vibration`    | Every sensor of your plants with its newest reading, whether it is reporting and a trace of the last minutes, linked to the Live vibration view |
 | `show_sensors_reporting` | The same data as `get_system_status`, linked to the Sensors reporting view                                                                      |
+
+### Machine timeline
+
+[Section titled “Machine timeline”](#machine-timeline)
+
+Use a `unit` id from `list_plants`. These three tools require organization membership and only work on units you can see.
+
+| Tool                   | What it does                                                                                                                                                                                                                     |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `get_machine_timeline` | Returns machine runs, notes, status changes and warnings, including verdict totals and your own verdict. The optional ISO 8601 `from` (inclusive) and `to` (exclusive) default to the last 14 days and may span at most 35 days. |
+| `add_timeline_note`    | Writes `text` as you. The optional `at` defaults to now. To safely retry the same note, supply and reuse both the same `at` and UUID `note_id`.                                                                                  |
+| `judge_warning`        | Records your `right` or `wrong` verdict, with an optional `comment`, using the `warning` id from the timeline. Reuse the same UUID `submission_id` to retry; use a new one to change your verdict.                               |
 
 ### Tools from modules
 

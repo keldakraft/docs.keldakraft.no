@@ -5,7 +5,7 @@ description: Use when the user asks about their wind turbine plants, sensors, vi
 
 # Kelda Kraft
 
-Kelda Kraft monitors wind turbine plants. The connector answers questions about one organization at a time and can draw the dashboard's widgets in the conversation. It only reads: nothing it offers changes a plant, a sensor or a setting.
+Kelda Kraft monitors wind turbine plants. The connector answers questions about one organization at a time and can draw the dashboard's widgets in the conversation. As a signed-in organization member, you can read the machine timeline, write timeline notes and give or change verdicts on warnings. These tools do not control plants or change sensors or settings.
 
 ## How to use it
 
@@ -25,12 +25,15 @@ The platform's own tools are offered in every organization. Each module an organ
 - `list_organizations`: The organizations you belong to, and which one this call worked in.
 - `switch_organization`: Check that you belong to another of your organizations and learn how to work in it. Nothing is switched: which organization a call works in is chosen before it reaches this server. Takes `organization`.
 - `get_system_status`: The state of the system for this organization: how many sensors are reporting right now, which are silent and when each last reported, per plant. Use it to answer whether everything is running.
-- `list_plants`: The plants of the organization, each with the MAC addresses of the sensors associated with it.
+- `list_plants`: The plants of the organization, each with its turbine unit names and ids and the MAC addresses of its sensors.
 - `get_latest_readings`: The most recent velocity RMS reading (mm/s, per axis and resultant) of each sensor that reported during the last day. Optionally for one plant, by name or id. Takes `plant` (optional).
 - `get_velocity_trend`: How the resultant velocity RMS (mm/s) of each sensor developed: average and peak per time bucket over the last minutes, up to 24 hours. Optionally for one plant, by name or id. Takes `plant` (optional), `minutes` (optional).
 - `show_velocity_chart`: Shows a chart of how the velocity RMS (mm/s) of each sensor developed, in the host's chat, when the host can display it. Also returns the data. Optionally for one plant, by name or id. Takes `plant` (optional), `minutes` (optional).
 - `show_live_vibration`: Shows the dashboard's Live vibration widget in the host's chat, when the host can display it: every sensor of the plants with its newest velocity RMS reading (mm/s, per axis and resultant), whether it is reporting, and a trace of the last minutes. Also returns the data. Optionally for one plant, by name or id. Takes `plant` (optional), `minutes` (optional).
 - `show_sensors_reporting`: Shows the dashboard's Sensors reporting widget in the host's chat, when the host can display it: how many sensors are reporting, per plant, and which are silent. Also returns the data, the same as get_system_status.
+- `get_machine_timeline`: Read a turbine unit's timeline as an organization member: machine runs, notes, status changes and warnings with verdict counts and your own verdict. Takes `unit`, `from` (optional), `to` (optional).
+- `add_timeline_note`: Write a note on a turbine unit's timeline as the signed-in organization member. Supply and reuse the same note_id and at to retry the same note. Takes `unit`, `text`, `at` (optional), `note_id` (optional).
+- `judge_warning`: Record your verdict on a warning visible to you as an organization member. To change your verdict, call again with a new submission id. Takes `unit`, `warning`, `verdict`, `comment` (optional), `submission_id` (optional).
 
 ### engine-results
 
