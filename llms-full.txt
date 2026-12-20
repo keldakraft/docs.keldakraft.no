@@ -362,18 +362,19 @@ The sign-in is checked at Kelda Kraft’s edge, before the request reaches the a
 
 [Section titled “Tools”](#tools)
 
-| Tool                     | Returns                                                                                                                                         |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `get_organization`       | Organization name and the number of plants and sensors                                                                                          |
-| `list_organizations`     | The organizations you belong to, which one this call worked in, and a browser link to choose each                                               |
-| `switch_organization`    | Checks that you belong to the organization you name and tells you to send it as the `X-Organization` header. Nothing is switched.               |
-| `get_system_status`      | Whether sensors are reporting, per plant: how many report now, which are silent and when each last reported                                     |
-| `list_plants`            | Plants with their turbine unit names and ids and the MAC addresses of their sensors                                                             |
-| `get_latest_readings`    | Latest velocity RMS in mm/s per sensor (x, y, z and resultant), for sensors that reported in the last day                                       |
-| `get_velocity_trend`     | Average and peak resultant velocity per time bucket, about 100 buckets per sensor                                                               |
-| `show_velocity_chart`    | The same data as `get_velocity_trend`, linked to a chart view                                                                                   |
-| `show_live_vibration`    | Every sensor of your plants with its newest reading, whether it is reporting and a trace of the last minutes, linked to the Live vibration view |
-| `show_sensors_reporting` | The same data as `get_system_status`, linked to the Sensors reporting view                                                                      |
+| Tool                     | Returns                                                                                                                                                                                                                                  |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `get_organization`       | Organization name and the number of plants and sensors                                                                                                                                                                                   |
+| `list_organizations`     | The organizations you belong to, which one this call worked in, and a browser link to choose each                                                                                                                                        |
+| `switch_organization`    | Checks that you belong to the organization you name and tells you to send it as the `X-Organization` header. Nothing is switched.                                                                                                        |
+| `get_system_status`      | Whether sensors are reporting, per plant: how many report now, which are silent and when each last reported                                                                                                                              |
+| `list_plants`            | Plants with their turbine unit names and ids and the MAC addresses of their sensors                                                                                                                                                      |
+| `get_latest_readings`    | Latest velocity RMS in mm/s per sensor (x, y, z and resultant), for sensors that reported in the last day                                                                                                                                |
+| `get_velocity_trend`     | Average and peak resultant velocity per time bucket, about 100 buckets per sensor                                                                                                                                                        |
+| `show_velocity_chart`    | The same data as `get_velocity_trend`, linked to a chart view                                                                                                                                                                            |
+| `show_live_vibration`    | Every sensor of your plants with its newest reading, whether it is reporting and a trace of the last minutes, linked to the Live vibration view                                                                                          |
+| `show_sensors_reporting` | The same data as `get_system_status`, linked to the Sensors reporting view                                                                                                                                                               |
+| `get_monthly_report`     | Status coverage, runs, warnings, notes and marked moments per turbine unit. Requires membership and a `plant` id you can see from `list_plants`. The optional `month` (`yyyy-MM`) defaults to the previous complete Oslo calendar month. |
 
 ### Machine timeline
 
