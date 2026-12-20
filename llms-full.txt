@@ -379,13 +379,14 @@ The sign-in is checked at Kelda Kraft’s edge, before the request reaches the a
 
 [Section titled “Machine timeline”](#machine-timeline)
 
-Use a `unit` id from `list_plants`. These three tools require organization membership and only work on units you can see.
+Use a `unit` id from `list_plants`. These four tools require organization membership and only work on units you can see.
 
-| Tool                   | What it does                                                                                                                                                                                                                     |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `get_machine_timeline` | Returns machine runs, notes, status changes and warnings, including verdict totals and your own verdict. The optional ISO 8601 `from` (inclusive) and `to` (exclusive) default to the last 14 days and may span at most 35 days. |
-| `add_timeline_note`    | Writes `text` as you. The optional `at` defaults to now. To safely retry the same note, supply and reuse both the same `at` and UUID `note_id`.                                                                                  |
-| `judge_warning`        | Records your `right` or `wrong` verdict, with an optional `comment`, using the `warning` id from the timeline. Reuse the same UUID `submission_id` to retry; use a new one to change your verdict.                               |
+| Tool                   | What it does                                                                                                                                                                                                                                 |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `get_machine_timeline` | Returns machine runs, notes, status changes and warnings, including verdict totals and your own verdict. The optional ISO 8601 `from` (inclusive) and `to` (exclusive) default to the last 14 days and may span at most 35 days.             |
+| `add_timeline_note`    | Writes `text` as you. The optional `at` defaults to now. To safely retry the same note, supply and reuse both the same `at` and UUID `note_id`.                                                                                              |
+| `mark_moment`          | Marks a moment as you and keeps the raw sound of the unit’s sensors for the two minutes around it. The optional `at` defaults to now and cannot be in the future; the optional `note` is up to 500 characters. Each call marks a new moment. |
+| `judge_warning`        | Records your `right` or `wrong` verdict, with an optional `comment`, using the `warning` id from the timeline. Reuse the same UUID `submission_id` to retry; use a new one to change your verdict.                                           |
 
 ### Tools from modules
 

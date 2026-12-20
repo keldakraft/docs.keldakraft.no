@@ -139,7 +139,7 @@
 </tbody>
 </table></div>
 <div class="sl-heading-wrapper level-h3"><h3 id="machine-timeline">Machine timeline</h3><a class="sl-anchor-link" href="#machine-timeline"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Machine timeline”</span></a></div>
-<p>Use a <code dir="auto">unit</code> id from <code dir="auto">list_plants</code>. These three tools require organization membership and only work on units you can see.</p>
+<p>Use a <code dir="auto">unit</code> id from <code dir="auto">list_plants</code>. These four tools require organization membership and only work on units you can see.</p>
 <div class="studio-table-scroll" tabindex="0" role="region" aria-label="Table"><table>
 <thead>
 <tr>
@@ -155,6 +155,10 @@
 <tr>
 <td><code dir="auto">add_timeline_note</code></td>
 <td>Writes <code dir="auto">text</code> as you. The optional <code dir="auto">at</code> defaults to now. To safely retry the same note, supply and reuse both the same <code dir="auto">at</code> and UUID <code dir="auto">note_id</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">mark_moment</code></td>
+<td>Marks a moment as you and keeps the raw sound of the unit’s sensors for the two minutes around it. The optional <code dir="auto">at</code> defaults to now and cannot be in the future; the optional <code dir="auto">note</code> is up to 500 characters. Each call marks a new moment.</td>
 </tr>
 <tr>
 <td><code dir="auto">judge_warning</code></td>

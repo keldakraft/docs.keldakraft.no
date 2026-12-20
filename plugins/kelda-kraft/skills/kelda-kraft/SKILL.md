@@ -33,6 +33,7 @@ The platform's own tools are offered in every organization. Each module an organ
 - `show_sensors_reporting`: Shows the dashboard's Sensors reporting widget in the host's chat, when the host can display it: how many sensors are reporting, per plant, and which are silent. Also returns the data, the same as get_system_status.
 - `get_machine_timeline`: Read a turbine unit's timeline as an organization member: machine runs, notes, status changes and warnings with verdict counts and your own verdict. Takes `unit`, `from` (optional), `to` (optional).
 - `add_timeline_note`: Write a note on a turbine unit's timeline as the signed-in organization member. Supply and reuse the same note_id and at to retry the same note. Takes `unit`, `text`, `at` (optional), `note_id` (optional).
+- `mark_moment`: Mark a moment on a turbine unit's timeline as the signed-in organization member and keep the raw sound of its sensors around it for good. Takes `unit`, `at` (optional), `note` (optional).
 - `judge_warning`: Record your verdict on a warning visible to you as an organization member. To change your verdict, call again with a new submission id. Takes `unit`, `warning`, `verdict`, `comment` (optional), `submission_id` (optional).
 
 ### engine-results
