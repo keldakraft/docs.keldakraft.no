@@ -77,7 +77,7 @@ Kelda Kraft can answer questions about your plants, sensors and vibration readin
 
 [Section titled “How it works”](#how-it-works)
 
-1. You add your Kelda Kraft address to the assistant, for example `https://app.keldakraft.no/mcp`.
+1. You add your Kelda Kraft address to the assistant, for example `https://fossekall.keldakraft.no/mcp`.
 2. The assistant sends you to Kelda Kraft’s own sign-in service. You sign in with GitHub.
 3. The assistant receives a short-lived sign-in, and renews it for as long as you let it. It works in every organization you belong to.
 
@@ -123,7 +123,7 @@ You need your Kelda Kraft MCP address from Settings, AI assistants. It ends in `
 [Section titled “Claude Code”](#claude-code)
 
 ```bash
-claude mcp add --transport http kelda-kraft https://app.keldakraft.no/mcp
+claude mcp add --transport http kelda-kraft https://fossekall.keldakraft.no/mcp
 ```
 
 Then run `/mcp` inside Claude Code, choose `kelda-kraft`, and select **Authenticate**. A browser opens at the Kelda Kraft sign-in. Sign in and approve. Claude Code stores and renews the sign-in itself.
@@ -171,7 +171,7 @@ Add the server to `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.kelda-kraft]
-url = "https://app.keldakraft.no/mcp"
+url = "https://fossekall.keldakraft.no/mcp"
 ```
 
 Then sign in:
@@ -210,17 +210,17 @@ For whoever runs Kelda Kraft. AI assistants sign in through Kelda Kraft’s own 
 
 | What                         | Value                             |
 | ---------------------------- | --------------------------------- |
-| Application                  | `https://app.keldakraft.no`       |
+| Application                  | `https://fossekall.keldakraft.no` |
 | Sign-in service (the issuer) | `https://identity.keldakraft.no/` |
 
-The issuer is the exact string Identity signs into every token, with the trailing slash.
+The issuer is the exact string Identity signs into every token, with the trailing slash. People who connected an AI assistant before the move to `identity.keldakraft.no` must sign in again.
 
 ## 2. Create what only a person can (human)
 
 [Section titled “2. Create what only a person can (human)”](#2-create-what-only-a-person-can-human)
 
 1. Point `identity.keldakraft.no` at the cluster ingress.
-2. Create a **GitHub OAuth app** with the callback `https://identity.keldakraft.no/signin-github`. Keep its client ID and secret.
+2. Add the identity callback URL to the existing sign-in app: `https://identity.keldakraft.no/signin-github` to the existing **GitHub OAuth app**, next to the application’s own callback. Identity signs in with GitHub only, so it needs no Google or Microsoft address, no app of its own and no new secret.
 3. Create the **key store**: the offline signing material, as the Kubernetes Secret `keldakraft-identity-keys` in the application’s namespace. Create it by hand so no key enters Pulumi state. The format is in the Cratis Identity image contract.
 4. Choose the **security owners**: the GitHub subjects that administer the instance.
 5. Make a shared secret of at least 32 characters for the tenants callback.
@@ -244,7 +244,7 @@ d.getCollection('fence-custody').insertOne({ _id: 'metadata', instanceId: 'kelda
 pulumi config set identityHost identity.keldakraft.no
 pulumi config set identityFenceLogMongoUri --secret          # its own database and user, see above
 pulumi config set identityGitHubClientId --secret            # optional: defaults to applicationGitHubClientId
-pulumi config set identityGitHubClientSecret --secret        # optional: defaults to applicationGitHubClientSecret
+pulumi config set identityGitHubClientSecret --secret        # optional: defaults to applicationGitHub*
 pulumi config set identityAccountLookupKey --secret          # base64, at least 32 bytes
 pulumi config set identitySecurityOwners "<github subject>,<github subject>"
 pulumi config set identityTrustedNetworks "<ingress CIDR>"
@@ -258,20 +258,20 @@ Apply the change through CI. Never run `pulumi up` from a workstation.
 
 The stack then deploys the Identity pod, its service and ingress, serves only the Kelda Kraft audience (`keldakraft-mcp`, scopes `keldakraft:mcp:read`, `keldakraft:mcp:timeline.write`, `keldakraft:mcp:fleet.read` and `keldakraft:mcp:fleet.write`) and lets any MCP client sign in by publishing a client metadata document. It adds the bearer route for `/mcp` to the application’s Performance, with the issuer, the audience and the `tid` organization claim, so the AuthProxy validates the token and Core reads no credential. Identity only calls an https address, so one more Ingress routes exactly `/api/internal/assistants/tenants` on the application’s host straight to Core, past the AuthProxy, with the application host’s own certificate. Core checks the shared secret on that path itself and trusts nothing the caller sends. That path is how Identity asks which organizations a person belongs to.
 
-Put the Core settings in the Cratis environment file (`stageManagerEnvironment`) at the same time: `KeldaKraft__Assistants__Enabled`, `__PublicOrigin`, `__IssuerUrl` and `KeldaKraft__Assistants__Callback__Secret`, the last with the same value as `assistantCallbackSecret`. They are listed in `Deployment/README.md`.
+Put the Core settings in the Cratis environment file (`stageManagerEnvironment`) at the same time: `KeldaKraft__Assistants__Enabled`, `__PublicOrigin`, `__IssuerUrl` and `KeldaKraft__Assistants__Callback__Secret`, the last with the same value as `assistantCallbackSecret`. The deployment rewrites `__PublicOrigin` from `applicationHost` and `__IssuerUrl` from `identityHost`, so nobody edits those two by hand. They are listed in `Deployment/README.md`.
 
 ## 4. Check it works
 
 [Section titled “4. Check it works”](#4-check-it-works)
 
 ```bash
-curl -s -o /dev/null -D - https://app.keldakraft.no/mcp
+curl -s -o /dev/null -D - https://fossekall.keldakraft.no/mcp
 ```
 
 Expect `401` with a `WWW-Authenticate: Bearer` header carrying a `resource_metadata` address. A redirect to a sign-in page means the bearer route is missing.
 
 ```bash
-curl -s https://app.keldakraft.no/.well-known/oauth-protected-resource/mcp
+curl -s https://fossekall.keldakraft.no/.well-known/oauth-protected-resource/mcp
 curl -s https://identity.keldakraft.no/.well-known/openid-configuration
 ```
 
@@ -296,7 +296,7 @@ If one of them fails, `troubleshooting.md` and the Identity pod’s log are the 
 
 [Section titled “Other assistants”](#other-assistants)
 
-Any assistant that supports a **remote MCP server with OAuth sign-in** works with just your Kelda Kraft address, for example Cursor, VS Code, and the custom connector in Claude Desktop. The assistant finds the sign-in itself from `https://app.keldakraft.no/.well-known/oauth-protected-resource/mcp`.
+Any assistant that supports a **remote MCP server with OAuth sign-in** works with just your Kelda Kraft address, for example Cursor, VS Code, and the custom connector in Claude Desktop. The assistant finds the sign-in itself from `https://fossekall.keldakraft.no/.well-known/oauth-protected-resource/mcp`.
 
 An assistant that can only send a fixed header or API key cannot connect. Kelda Kraft does not issue static keys, on purpose.
 
@@ -317,7 +317,7 @@ You need your Kelda Kraft MCP address from Settings, AI assistants. It ends in `
 pi talks to MCP servers through its MCP adapter. Install the server and let the adapter run the sign-in:
 
 ```text
-mcp({ action: "install", url: "https://app.keldakraft.no/mcp", server: "kelda-kraft" })
+mcp({ action: "install", url: "https://fossekall.keldakraft.no/mcp", server: "kelda-kraft" })
 ```
 
 Or add it by hand to `~/.pi/agent/mcp.json`, or to `.pi/mcp.json` in a trusted project, and then authenticate from the adapter:
@@ -325,7 +325,7 @@ Or add it by hand to `~/.pi/agent/mcp.json`, or to `.pi/mcp.json` in a trusted p
 ```json
 {
   "mcpServers": {
-    "kelda-kraft": { "url": "https://app.keldakraft.no/mcp" }
+    "kelda-kraft": { "url": "https://fossekall.keldakraft.no/mcp" }
   }
 }
 ```
