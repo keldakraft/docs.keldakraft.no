@@ -1,6 +1,6 @@
 {
   "name": "kelda-kraft",
-  "version": "0.2.136",
+  "version": "0.2.139",
   "description": "Ask Claude about your Kelda Kraft plants, sensors and vibration readings, and write timeline notes and verdicts on warnings as yourself. Sign in at Kelda Kraft and choose the organization.",
   "author": {
     "name": "Kelda Kraft"

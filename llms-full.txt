@@ -69,9 +69,9 @@ The grid has four columns on a wide screen, two on a tablet and one on a phone. 
 
 # Connect an AI assistant
 
-> Kelda Kraft can answer questions about your plants, sensors and vibration readings in an AI assistant such as Claude or Codex. The assistant can only read. It…
+> Kelda Kraft can answer questions about your plants, sensors and vibration readings in an AI assistant such as Claude or Codex. By default the assistant can…
 
-Kelda Kraft can answer questions about your plants, sensors and vibration readings in an AI assistant such as Claude or Codex. The assistant can only read. It cannot change a plant, a sensor or any setting.
+Kelda Kraft can answer questions about your plants, sensors and vibration readings in an AI assistant such as Claude or Codex. By default the assistant can only read. It cannot change a plant, a sensor or any setting. When you sign in, you choose what else it may do: write notes and verdicts on a machine’s timeline as you, or, for platform staff, read and act on the fleet of sensors. See [Scopes](/mcp/tools/#scopes).
 
 ## How it works
 
@@ -256,7 +256,7 @@ pulumi config set authProxyImage <image 3.0.1>
 
 Apply the change through CI. Never run `pulumi up` from a workstation.
 
-The stack then deploys the Identity pod, its service and ingress, serves only the Kelda Kraft audience (`keldakraft-mcp`, scope `keldakraft:mcp:read`) and lets any MCP client sign in by publishing a client metadata document. It adds the bearer route for `/mcp` to the application’s Performance, with the issuer, the audience and the `tid` organization claim, so the AuthProxy validates the token and Core reads no credential. Identity only calls an https address, so one more Ingress routes exactly `/api/internal/assistants/tenants` on the application’s host straight to Core, past the AuthProxy, with the application host’s own certificate. Core checks the shared secret on that path itself and trusts nothing the caller sends. That path is how Identity asks which organizations a person belongs to.
+The stack then deploys the Identity pod, its service and ingress, serves only the Kelda Kraft audience (`keldakraft-mcp`, scopes `keldakraft:mcp:read`, `keldakraft:mcp:timeline.write`, `keldakraft:mcp:fleet.read` and `keldakraft:mcp:fleet.write`) and lets any MCP client sign in by publishing a client metadata document. It adds the bearer route for `/mcp` to the application’s Performance, with the issuer, the audience and the `tid` organization claim, so the AuthProxy validates the token and Core reads no credential. Identity only calls an https address, so one more Ingress routes exactly `/api/internal/assistants/tenants` on the application’s host straight to Core, past the AuthProxy, with the application host’s own certificate. Core checks the shared secret on that path itself and trusts nothing the caller sends. That path is how Identity asks which organizations a person belongs to.
 
 Put the Core settings in the Cratis environment file (`stageManagerEnvironment`) at the same time: `KeldaKraft__Assistants__Enabled`, `__PublicOrigin`, `__IssuerUrl` and `KeldaKraft__Assistants__Callback__Secret`, the last with the same value as `assistantCallbackSecret`. They are listed in `Deployment/README.md`.
 
@@ -348,15 +348,30 @@ Ask: “Which plants does my organization have?”
 
 [Section titled “Server”](#server)
 
-| Item         | Value                                                                                                                                                                                                          |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Address      | `https://YOUR-ADDRESS/mcp`, shown under Settings, AI assistants                                                                                                                                                |
-| Transport    | MCP streamable HTTP. Every request stands alone, with no session and no server-initiated messages.                                                                                                             |
-| Sign-in      | OAuth 2.1 with authorization code and PKCE, at the Kelda Kraft sign-in service. The access token is short-lived and is sent in the `Authorization` header.                                                     |
-| Organization | One per sign-in. The sign-in names the organization you chose; a request cannot ask for another. To use another organization, connect again and choose it.                                                     |
-| Access       | The organization’s tools read and, for signed-in members, can write timeline notes and verdicts on warnings. The `fleet_` tools below can also change the Fleet manager’s requests and the routers’ upstreams. |
+| Item         | Value                                                                                                                                                                                                                                                               |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Address      | `https://YOUR-ADDRESS/mcp`, shown under Settings, AI assistants                                                                                                                                                                                                     |
+| Transport    | MCP streamable HTTP. Every request stands alone, with no session and no server-initiated messages.                                                                                                                                                                  |
+| Sign-in      | OAuth 2.1 with authorization code and PKCE, at the Kelda Kraft sign-in service. The access token is short-lived and is sent in the `Authorization` header.                                                                                                          |
+| Organization | One per sign-in. The sign-in names the organization you chose; a request cannot ask for another. To use another organization, connect again and choose it.                                                                                                          |
+| Access       | What the assistant may do is what you approve at sign-in: see [Scopes](#scopes). Reading the organization needs only the read scope. Writing timeline notes and verdicts needs the timeline scope. The `fleet_` tools need a fleet scope and platform staff rights. |
 
 The sign-in is checked at Kelda Kraft’s edge, before the request reaches the application. The application does not check credentials itself.
+
+## Scopes
+
+[Section titled “Scopes”](#scopes)
+
+At sign-in you approve the access the assistant gets. Approve only what it needs; a scope never implies another.
+
+| You approve                     | What it allows                                                                                                                                |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `keldakraft:mcp:read`           | Read the organization’s plants, sensors, readings, timeline, monthly report and views.                                                        |
+| `keldakraft:mcp:timeline.write` | `add_timeline_note`, `mark_moment` and `judge_warning`: write notes, marks and verdicts on a machine’s timeline as you.                       |
+| `keldakraft:mcp:fleet.read`     | The `fleet_` tools that only read: sensors, filter options, requests made of a sensor, upstreams. Platform staff only.                        |
+| `keldakraft:mcp:fleet.write`    | The `fleet_` tools that ask the fleet to act: refresh, upgrade, debug mode, event log, command and the upstream changes. Platform staff only. |
+
+A tool called without the scope it needs answers `insufficient_scope` and names the scope. Sign in again from the assistant and approve it. A connection made before the extra scopes existed holds the read scope only.
 
 ## Tools
 
@@ -492,6 +507,12 @@ There is no valid sign-in. Kelda Kraft gives the same answer whatever the cause.
 [Section titled “403”](#403)
 
 The sign-in is valid, but you are not a member of any organization, or the call named one you are not in (`not_a_member`). Send the id of one of the organizations the error lists as the `X-Organization` header.
+
+## insufficient_scope
+
+[Section titled “insufficient_scope”](#insufficient_scope)
+
+The tool needs a scope you did not approve when the assistant signed in. The answer names it, for example `keldakraft:mcp:timeline.write` for `add_timeline_note`. Sign in again from the assistant and approve it. The scopes are listed under [Scopes](/mcp/tools/#scopes); the fleet scopes also need platform staff rights.
 
 ## 404
 
