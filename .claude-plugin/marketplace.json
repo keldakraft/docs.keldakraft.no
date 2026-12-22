@@ -9,7 +9,7 @@
       "name": "kelda-kraft",
       "source": "./plugins/kelda-kraft",
       "description": "Ask Claude about your plants, sensors and vibration readings, and write timeline notes and verdicts on warnings as yourself. Set KELDA_KRAFT_MCP_URL to your Kelda Kraft MCP address, then sign in when Claude asks.",
-      "version": "0.2.142"
+      "version": "0.2.145"
     }
   ]
 }
