@@ -78,7 +78,7 @@ Kelda Kraft can answer questions about your plants, sensors and vibration readin
 [Section titled “How it works”](#how-it-works)
 
 1. You add your Kelda Kraft address to the assistant, for example `https://fossekall.keldakraft.no/mcp`.
-2. The assistant sends you to Kelda Kraft’s own sign-in service. You sign in with GitHub.
+2. The assistant sends you to Kelda Kraft’s own sign-in service. You sign in with GitHub. The assistant sign-in uses your linked GitHub identity to find your organizations. Signing in to the Kelda Kraft application itself also works with Microsoft or Google, but an assistant connects through GitHub.
 3. The assistant receives a short-lived sign-in, and renews it for as long as you let it. It works in every organization you belong to.
 
 Nothing is pasted into the assistant and no password or key is stored in it. The sign-in is checked at Kelda Kraft’s edge before any request reaches the application, so a request without a valid sign-in never gets that far.
@@ -428,7 +428,7 @@ Parameters:
 
 [Section titled “Fleet manager tools”](#fleet-manager-tools)
 
-The Fleet manager is the platform’s own, not an organization’s: its tools work on the sensors of every organization and on the Zenoh routers’ upstreams, whichever organization the call worked in. They do what the Fleet manager page does, through the same rules, and while the platform is internal they are open to everyone who can connect. Every call is recorded in the audit of the organization it came in through.
+The Fleet manager is the platform’s own, not an organization’s: its tools work on the sensors of every organization and on the Zenoh routers’ upstreams, whichever organization the call worked in. They do what the Fleet manager page does, through the same rules, and while the platform is internal they are open to everyone who can connect and approves the `fleet` scopes. Limiting them to platform staff is not switched on yet, so the scopes in the table above are the only check today. Every call is recorded in the audit of the organization it came in through.
 
 | Tool                                                                                                                  | What it does                                                                                                                                                              |
 | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
