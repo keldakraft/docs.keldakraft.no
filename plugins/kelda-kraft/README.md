@@ -15,7 +15,7 @@ Start with "Which plants does my organization have?". What Claude can do follows
 
 - `get_organization`: The organization this call works in: its name and how many plants and sensors it has. Start here.
 - `list_organizations`: The organizations you belong to, and which one this call worked in.
-- `switch_organization`: Check that you belong to another of your organizations and learn how to work in it. Nothing is switched: which organization a call works in is chosen before it reaches this server. Takes `organization`.
+- `switch_organization`: Switch which of your organizations your assistant works in. It is remembered for you: your next calls work in it, until you switch again. A call that names an organization in its X-Organization header still works in that one. Takes `organization`.
 - `get_system_status`: The state of the system for this organization: how many sensors are reporting right now, which are silent and when each last reported, per plant. Use it to answer whether everything is running.
 - `list_plants`: The plants of the organization, each with its turbine unit names and ids and the MAC addresses of its sensors.
 - `get_latest_readings`: The most recent velocity RMS reading (mm/s, per axis and resultant) of each sensor that reported during the last day. Optionally for one plant, by name or id. Takes `plant` (optional).

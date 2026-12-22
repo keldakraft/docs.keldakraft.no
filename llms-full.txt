@@ -87,7 +87,7 @@ Nothing is pasted into the assistant and no password or key is stored in it. The
 
 [Section titled “One organization at a time”](#one-organization-at-a-time)
 
-One connection serves every organization you belong to, one at a time. The gateway chooses which one a request works in: the one the client names in an `X-Organization` header, otherwise your first organization by name. Naming an organization you are not a member of is refused, and every result says which organization served it.
+One connection serves every organization you belong to, one at a time. A request works in the organization the client names in an `X-Organization` header, otherwise the one you last chose by asking the assistant to switch (`switch_organization`, which is remembered for you), otherwise your first organization by name. Naming an organization you are not a member of is refused, and every result says which organization served it.
 
 ## Before you start
 
@@ -381,7 +381,7 @@ A tool called without the scope it needs answers `insufficient_scope` and names 
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `get_organization`       | Organization name and the number of plants and sensors                                                                                                                                                                                   |
 | `list_organizations`     | The organizations you belong to, which one this call worked in, and a browser link to choose each                                                                                                                                        |
-| `switch_organization`    | Checks that you belong to the organization you name and tells you to send it as the `X-Organization` header. Nothing is switched.                                                                                                        |
+| `switch_organization`    | Makes the organization you name the one your assistant works in from your next call, and remembers it until you switch again.                                                                                                            |
 | `get_system_status`      | Whether sensors are reporting, per plant: how many report now, which are silent and when each last reported                                                                                                                              |
 | `list_plants`            | Plants with their turbine unit names and ids and the MAC addresses of their sensors                                                                                                                                                      |
 | `get_latest_readings`    | Latest velocity RMS in mm/s per sensor (x, y, z and resultant), for sensors that reported in the last day                                                                                                                                |
@@ -445,7 +445,7 @@ The Fleet manager is the platform’s own, not an organization’s: its tools wo
 
 [Section titled “Organizations”](#organizations)
 
-`switch_organization` changes nothing. It returns `switched: false` after checking you belong to the organization, with the id to send as the `X-Organization` header. The organizations are found from the identity the sign-in carries. If the sign-in does not carry it, `list_organizations` returns only the organization the call worked in. Every result names the organization that served it in its `organization` metadata.
+`switch_organization` checks that you belong to the organization and records your choice as an event on your own stream, so when you switched is kept. It returns `switched: true`. The call that switched is still served by the previous organization; the next works in the new one. An `X-Organization` header on a call overrides the remembered choice for that call. The organizations are found from the identity the sign-in carries. If the sign-in does not carry it, `list_organizations` returns only the organization the call worked in. Every result names the organization that served it in its `organization` metadata.
 
 ### System status
 
@@ -524,7 +524,7 @@ The address is wrong, or assistants are not turned on for this installation. Cop
 
 [Section titled “The wrong organization”](#the-wrong-organization)
 
-A call works in the organization named by the `X-Organization` header of its request, otherwise your first organization by name. Ask the assistant which organizations you are in (`list_organizations`), then set the header on a client entry for the one you want. Every result says which organization served it. `switch_organization` checks membership and changes nothing.
+A call works in the organization named by the `X-Organization` header of its request, otherwise the one you chose last, otherwise your first organization by name. Ask the assistant to switch, for example “switch to Lovenskiold Fossum”; it calls `switch_organization` and your next calls work there until you switch again. `list_organizations` shows which ones you belong to, and every result says which organization served it. A client that sets `X-Organization` still decides each call it sends, so remove the header from the client entry if a switch seems to be ignored. If you left the organization you chose, calls fall back to your first one.
 
 If `list_organizations` shows only one organization although you belong to several, the sign-in did not carry your GitHub identity, so the others cannot be listed or entered. Connect again.
 
