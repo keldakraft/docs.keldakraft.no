@@ -409,10 +409,15 @@ Use a `unit` id from `list_plants`. These four tools require organization member
 
 The tools above are offered in every organization. Each module your organization has switched on adds its own, and they appear in the tool list as the modules are deployed, with no change to Kelda Kraft itself. They only read, they work in the same organization as every other call, and they show you what the module shows you in the dashboard.
 
-| Tool                   | Offered by      | Returns                                                                                                                                           |
-| ---------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `show_plants_overview` | Plants overview | The plants you may see with how many sensors each has, linked to the Plants overview view                                                         |
-| `get_engine_results`   | Engine results  | The latest value of every indicator the analysis Engines found for each sensor, with level, quality and reason, linked to the Engine results view |
+| Tool                     | Offered by                              | Returns                                                                                                                                                                |
+| ------------------------ | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `show_plants_overview`   | Plants overview                         | The plants you may see with how many sensors each has, linked to the Plants overview view                                                                              |
+| `get_engine_results`     | Engine results                          | The latest value of every indicator the analysis Engines found for each sensor, with level, quality and reason, linked to the Engine results view                      |
+| `get_machine_status`     | Status overview, an experimental module | Each machine with its status, the line that decided it, the suggested action and since when                                                                            |
+| `explain_machine_status` | Status overview, an experimental module | Why one machine has its status: five lines with their figures, and which of them could not be assessed. Takes the `unit` id from `get_machine_status` or `list_plants` |
+| `explain_status_words`   | Status overview, an experimental module | What every status, suggested action and term means                                                                                                                     |
+
+The tools of an experimental module are offered only to those who are shown experimental modules. The three about a machine’s status answer in the language you chose in Kelda Kraft, with the code beside each text, and say with every answer that the status is under testing and is not a diagnosis.
 
 A module’s tool takes the arguments the module declares, and nothing else: an argument it does not declare is refused. A list a module returns comes back as `items`. A list longer than 500 rows is cut, and the result then says `truncated` and the `total`. If a module is down the tool says so; the other tools keep working. See [Widgets in your assistant](/mcp/widgets/#modules-add-their-own).
 

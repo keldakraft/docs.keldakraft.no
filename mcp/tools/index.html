@@ -220,8 +220,24 @@
 <td>Engine results</td>
 <td>The latest value of every indicator the analysis Engines found for each sensor, with level, quality and reason, linked to the Engine results view</td>
 </tr>
+<tr>
+<td><code dir="auto">get_machine_status</code></td>
+<td>Status overview, an experimental module</td>
+<td>Each machine with its status, the line that decided it, the suggested action and since when</td>
+</tr>
+<tr>
+<td><code dir="auto">explain_machine_status</code></td>
+<td>Status overview, an experimental module</td>
+<td>Why one machine has its status: five lines with their figures, and which of them could not be assessed. Takes the <code dir="auto">unit</code> id from <code dir="auto">get_machine_status</code> or <code dir="auto">list_plants</code></td>
+</tr>
+<tr>
+<td><code dir="auto">explain_status_words</code></td>
+<td>Status overview, an experimental module</td>
+<td>What every status, suggested action and term means</td>
+</tr>
 </tbody>
 </table></div>
+<p>The tools of an experimental module are offered only to those who are shown experimental modules. The three about a machine’s status answer in the language you chose in Kelda Kraft, with the code beside each text, and say with every answer that the status is under testing and is not a diagnosis.</p>
 <p>A module’s tool takes the arguments the module declares, and nothing else: an argument it does not declare is refused. A list a module returns comes back as <code dir="auto">items</code>. A list longer than 500 rows is cut, and the result then says <code dir="auto">truncated</code> and the <code dir="auto">total</code>. If a module is down the tool says so; the other tools keep working. See <a href="/mcp/widgets/#modules-add-their-own">Widgets in your assistant</a>.</p>
 <p>Parameters:</p>
 <ul>

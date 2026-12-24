@@ -49,6 +49,14 @@ Your plants and how many sensors each one has.
 
 - `show_plants_overview`: Shows the dashboard's Plants overview widget in the host's chat, when the host can display it: the plants you may see with how many sensors each has. Also returns the data.
 
+### status-overview
+
+The status of each machine, why it says so and what the words mean.
+
+- `get_machine_status`: The status of every machine you may see, by plant and worst first: the word of its status, the line that decided it, the suggested action and since when. Every code comes with its text in the member's language: give the person the text. Always pass on the notes. not_evaluated means that it is not known whether the vibration is normal: never present it as good. Without an action none is suggested: for a machine that is not assessed, never say that there is nothing to do. Without a reason a machine has no status yet, and without a since it is not known when the status last changed. Ask explain_machine_status why a machine has its status.
+- `explain_machine_status`: Why one machine has its status: the five lines behind it, which are the vibration level, the data from the sensors, the sensors' measuring range, their mounting and whether the machine runs. Each line has its text in the member's language, its figures and whether it could be assessed; decides marks the line that decided the status. Say which lines could not be assessed (assessed is false) and never present them as good. For a machine that is not assessed and has no action, never say that there is nothing to do. Always pass on the notes. The value is null when you may not see a machine with that id. Takes `unit`.
+- `explain_status_words`: What every status, every suggested action and the terms used about them mean, each with a short explanation in the member's language. Use these explanations when the person asks what a word means, and do not make up others.
+
 ## Limits
 
 - One organization per call. Never combine answers from two organizations into one figure.
