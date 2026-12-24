@@ -200,7 +200,7 @@ Ask: “Which plants does my organization have?”
 
 > For whoever runs Kelda Kraft. AI assistants sign in through Kelda Kraft's own Cratis Identity instance. It is separate from every other product's. It issues…
 
-> The Stage Manager operator renders the AuthProxy bearer route for `/mcp` from the Performance (`authProxy.bearerRoutes`, Showrunner 2.30.0 and later), and the deployment program deploys Identity beside the application. Everything below is switched on by `identityHost`. Not yet exercised against the real MongoDB, fence log and Chronicle: see [What is not proven yet](#what-is-not-proven-yet).
+> The Stage Manager operator renders the AuthProxy bearer route for `/mcp` from the Performance (`authProxy.bearerRoutes`, Showrunner 2.30.0 and later), and the deployment program deploys Identity beside the application. Everything below is switched on by `assistants`. Identity shares the application’s origin: the AuthProxy that signs people in routes its protocol paths to it (`authProxy.services`, Showrunner 5.19.0 and later), so a member who signed in with GitHub, Google or Microsoft can connect an assistant. Not yet exercised against the real MongoDB, fence log and Chronicle: see [What is not proven yet](#what-is-not-proven-yet).
 
 For whoever runs Kelda Kraft. AI assistants sign in through Kelda Kraft’s own Cratis Identity instance. It is separate from every other product’s. It issues the access tokens, the AuthProxy in front of the application validates them, and the application never checks a credential itself. This page is the sequence. Steps marked **human** cannot be automated.
 
@@ -208,22 +208,21 @@ For whoever runs Kelda Kraft. AI assistants sign in through Kelda Kraft’s own 
 
 [Section titled “1. Pick the hosts”](#1-pick-the-hosts)
 
-| What                         | Value                             |
-| ---------------------------- | --------------------------------- |
-| Application                  | `https://fossekall.keldakraft.no` |
-| Sign-in service (the issuer) | `https://identity.keldakraft.no/` |
+| What                         | Value                                                                  |
+| ---------------------------- | ---------------------------------------------------------------------- |
+| Application                  | `https://fossekall.keldakraft.no`                                      |
+| Sign-in service (the issuer) | `https://fossekall.keldakraft.no/`, the same origin as the application |
 
-The issuer is the exact string Identity signs into every token, with the trailing slash. People who connected an AI assistant before the move to `identity.keldakraft.no` must sign in again.
+The issuer is the exact string Identity signs into every token, with the trailing slash. People who connected an AI assistant before Identity moved to the application’s origin must connect again: a token names its issuer, and the issuer changed from `https://identity.keldakraft.no/`.
 
 ## 2. Create what only a person can (human)
 
 [Section titled “2. Create what only a person can (human)”](#2-create-what-only-a-person-can-human)
 
-1. Point `identity.keldakraft.no` at the cluster ingress.
-2. Add the identity callback URL to the existing sign-in app: `https://identity.keldakraft.no/signin-github` to the existing **GitHub OAuth app**, next to the application’s own callback. Identity signs in with GitHub only, so it needs no Google or Microsoft address, no app of its own and no new secret.
-3. Create the **key store**: the offline signing material, as the Kubernetes Secret `keldakraft-identity-keys` in the application’s namespace. Create it by hand so no key enters Pulumi state. The format is in the Cratis Identity image contract.
-4. Choose the **security owners**: the GitHub subjects that administer the instance.
-5. Make a shared secret of at least 32 characters for the tenants callback.
+1. Nothing to point and no sign-in app to change: Identity has no address and no sign-in of its own. The application’s AuthProxy signs people in, with the providers the application already offers, and tells Identity who they are. `identity.keldakraft.no` is no longer used and can be removed from DNS.
+2. Create the **key store**: the offline signing material, as the Kubernetes Secret `keldakraft-identity-keys` in the application’s namespace. Create it by hand so no key enters Pulumi state. The format is in the Cratis Identity image contract.
+3. Choose the **security owners**: the GitHub subjects that administer the instance.
+4. Make a shared secret of at least 32 characters for the tenants callback.
 
 **What the fence log is.** Identity revokes access by writing a *fence* for every revoked grant, account or key epoch. The fence log is the independent, append-only record of those fences. If Identity’s database were restored from an older backup, the fence log is how it knows a restored account was revoked after the backup, so a revocation can never be undone by a restore. It lives in the platform’s own MongoDB, in its own database, `keldakraft-identity-fences`, with its own user, exactly as Cratis Direct does it. Backups and restores there are per database, so the fence-log database has its own archive, and the stack sets `Identity__FenceLog__AllowSharedDeployment=true` as the statement that this holds. Identity’s operational database, `keldakraft-identity`, uses the platform’s `mongoUri` stack output, so there is no second URI to keep. Never restore the fence-log database with, or to an earlier point than, Identity’s database, and never restore the whole replica set from a snapshot.
 
@@ -241,7 +240,7 @@ d.getCollection('fence-custody').insertOne({ _id: 'metadata', instanceId: 'kelda
 [Section titled “3. Set the stack configuration”](#3-set-the-stack-configuration)
 
 ```bash
-pulumi config set identityHost identity.keldakraft.no
+pulumi config set assistants true
 pulumi config set identityFenceLogMongoUri --secret          # its own database and user, see above
 pulumi config set identityGitHubClientId --secret            # optional: defaults to applicationGitHubClientId
 pulumi config set identityGitHubClientSecret --secret        # optional: defaults to applicationGitHub*
@@ -252,7 +251,7 @@ pulumi config set assistantCallbackSecret --secret           # the shared secret
 pulumi config set authProxyImage <image 3.0.1>
 ```
 
-`identityImage` defaults to `docker.io/cratis/identity:1.11.0`, which is public. `assistantIssuer` defaults to `https://<identityHost>/` and must equal it when Identity is deployed here. Setting `identityHost` turns AI assistant access on.
+`identityImage` defaults to `docker.io/cratis/identity:2.1.0`, which is public. `assistantIssuer` defaults to `https://<applicationHost>/` and must equal it when Identity is deployed here. Setting `identityHost` turns AI assistant access on.
 
 Apply the change through CI. Never run `pulumi up` from a workstation.
 
