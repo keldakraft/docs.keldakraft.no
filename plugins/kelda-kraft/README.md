@@ -1,6 +1,6 @@
 # Kelda Kraft for Claude
 
-Ask Claude about your wind turbine plants, sensors and vibration readings, and have it draw the dashboard's widgets in the conversation. You sign in at Kelda Kraft with your own account and work in one of your organizations at a time. Claude can only read: it cannot change a plant, a sensor or a setting.
+Ask Claude about your hydropower plants, sensors and vibration readings, and have it draw the dashboard's widgets in the conversation. You sign in at Kelda Kraft with your own account and work in one of your organizations at a time. Claude can only read: it cannot change a plant, a sensor or a setting.
 
 ## What you need
 

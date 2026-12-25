@@ -2,9 +2,9 @@
 
 # Kelda Kraft documentation
 
-> Guides for Kelda Kraft, the platform that monitors the vibration of wind turbines. Arrange your dashboard and connect an AI assistant to ask about your plants.
+> Guides for Kelda Kraft, the platform that monitors the vibration of the machines of hydropower plants. Arrange your dashboard and connect an AI assistant to ask about your plants.
 
-Kelda Kraft monitors wind turbines. Sensors on a plant report vibration, and Kelda Kraft shows how each one is doing, live, and tells you when one goes quiet. These pages are for the people who use it.
+Kelda Kraft monitors the machines of hydropower plants. Sensors on a plant report vibration, and Kelda Kraft shows how each one is doing, live, and tells you when one goes quiet. These pages are for the people who use it.
 
 ## Start here
 

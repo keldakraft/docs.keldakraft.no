@@ -1,11 +1,11 @@
 ---
 name: kelda-kraft
-description: Use when the user asks about their wind turbine plants, sensors, vibration readings, sensor health or the Kelda Kraft dashboard widgets, and the Kelda Kraft connector is available.
+description: Use when the user asks about their hydropower plants, sensors, vibration readings, sensor health or the Kelda Kraft dashboard widgets, and the Kelda Kraft connector is available.
 ---
 
 # Kelda Kraft
 
-Kelda Kraft monitors wind turbine plants. The connector answers questions about one organization at a time and can draw the dashboard's widgets in the conversation. As a signed-in organization member, you can read the machine timeline, write timeline notes and give or change verdicts on warnings. These tools do not control plants or change sensors or settings.
+Kelda Kraft monitors the machines of hydropower plants. The connector answers questions about one organization at a time and can draw the dashboard's widgets in the conversation. As a signed-in organization member, you can read the machine timeline, write timeline notes and give or change verdicts on warnings. These tools do not control plants or change sensors or settings.
 
 ## How to use it
 
