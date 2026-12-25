@@ -251,7 +251,7 @@ pulumi config set assistantCallbackSecret --secret           # the shared secret
 pulumi config set authProxyImage <image 3.0.1>
 ```
 
-`identityImage` defaults to `docker.io/cratis/identity:2.1.2`, which is public. `assistantIssuer` defaults to `https://<applicationHost>/` and must equal it when Identity is deployed here. Setting `identityHost` turns AI assistant access on.
+`identityImage` defaults to `docker.io/cratis/identity:2.2.0`, which is public. `assistantIssuer` defaults to `https://<applicationHost>/` and must equal it when Identity is deployed here. Setting `identityHost` turns AI assistant access on.
 
 Apply the change through CI. Never run `pulumi up` from a workstation.
 
