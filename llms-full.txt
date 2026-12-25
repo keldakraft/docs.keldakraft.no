@@ -292,7 +292,7 @@ Expect `401` with a `WWW-Authenticate: Bearer` header carrying a `resource_metad
 
 ```bash
 curl -s https://fossekall.keldakraft.no/.well-known/oauth-protected-resource/mcp
-curl -s https://identity.keldakraft.no/.well-known/openid-configuration
+curl -s https://fossekall.keldakraft.no/.well-known/openid-configuration
 ```
 
 Expect the issuer in both. Then connect an assistant as described in [Claude](/fossekall/mcp/claude/), [OpenAI Codex](/fossekall/mcp/codex/) or [pi](/fossekall/mcp/pi/), and ask which plants the organization has.

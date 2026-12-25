@@ -84,7 +84,7 @@ curl -s -o /dev/null -D - https://fossekall.keldakraft.no/mcp
  Expect `401` with a `WWW-Authenticate: Bearer` header carrying a `resource_metadata` address. A redirect to a sign-in page means the bearer route is missing. 
 ```bash
 curl -s https://fossekall.keldakraft.no/.well-known/oauth-protected-resource/mcp
-curl -s https://identity.keldakraft.no/.well-known/openid-configuration
+curl -s https://fossekall.keldakraft.no/.well-known/openid-configuration
 ```
  Expect the issuer in both. Then connect an assistant as described in [Claude](/fossekall/mcp/claude/), [OpenAI Codex](/fossekall/mcp/codex/) or [pi](/fossekall/mcp/pi/), and ask which plants the organization has. ## What is not proven yet [Section titled “What is not proven yet”](#what-is-not-proven-yet) * The Identity container starting against the real MongoDB, fence log and Chronicle. * The Chronicle CA reaching the image through `SSL_CERT_DIR`. * The callback Ingress reaching Core with the `Authorization` header intact. If it does not, the callback answers `401` and the sign-in cannot list organizations. * Which networks to trust for forwarded headers (`identityTrustedNetworks`). If one of them fails, `troubleshooting.md` and the Identity pod’s log are the first places to look.
 
