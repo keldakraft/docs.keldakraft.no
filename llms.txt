@@ -1,12 +1,13 @@
 # Kelda Kraft
 
-> Kelda Kraft gives small hydropower plants intelligent, real-time control. These pages show how to ask about your plants, sensors and readings from an AI assistant.
+> Guides for Kelda Kraft's products: Fossekall, which monitors the vibration of hydropower machines, and HydroDB, a database of Norwegian hydropower.
 
 Key facts:
 
-- Kelda Kraft is hosted; the product website is https://keldakraft.no.
-- An AI assistant connects to your Kelda Kraft MCP address, which ends in /mcp and is shown in Settings, AI assistants.
-- The assistant signs in as you and can only read what you may read.
+- Kelda Kraft's website is https://keldakraft.no.
+- Fossekall monitors the vibration of hydropower machines. An AI assistant connects to its MCP address, https://fossekall.keldakraft.no/mcp, which is shown in Settings, AI assistants.
+- HydroDB is a database of Norwegian hydropower. Its open pages are at https://hydrodb.no, and its MCP address is https://hydrodb.keldakraft.no/mcp.
+- In both, the assistant signs in as you and reads only what you may read. HydroDB is read-only. In Fossekall, an assistant can also write notes and verdicts on a machine's timeline if you approve it at sign-in.
 
 ## Documentation Sets
 

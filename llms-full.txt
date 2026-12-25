@@ -2,38 +2,59 @@
 
 # Kelda Kraft documentation
 
-> Guides for Kelda Kraft, the platform that monitors the vibration of the machines of hydropower plants. Arrange your dashboard and connect an AI assistant to ask about your plants.
+> Guides for Kelda Kraft's products. Fossekall monitors the vibration of hydropower machines, and HydroDB is a database of Norwegian hydropower.
 
-Kelda Kraft monitors the machines of hydropower plants. Sensors on a plant report vibration, and Kelda Kraft shows how each one is doing, live, and tells you when one goes quiet. These pages are for the people who use it.
+These pages are for the people who use Kelda Kraft’s products. Choose the one you use.
+
+##
+
+Fossekall monitors the machines of hydropower plants. Sensors on a plant report vibration, and Fossekall shows how each machine is doing.
+
+* [About Fossekall](/fossekall/)
+* [Your dashboard](/fossekall/dashboard/)
+* [Connect an AI assistant](/fossekall/mcp/)
+
+## HydroDB
+
+HydroDB is a database of Norwegian hydropower: plants, owners, reservoirs and licence terms, with the source of every value.
+
+* [About HydroDB](/hydrodb/)
+* [HydroDB in an AI assistant](/hydrodb/mcp/)
+
+# Fossekall
+
+> Fossekall monitors the vibration of the machines of hydropower plants. Arrange your dashboard and connect an AI assistant to ask about your plants.
+
+Fossekall monitors the machines of hydropower plants. Sensors on a plant report vibration, and Fossekall shows how each one is doing, live, and tells you when one goes quiet. You sign in at [fossekall.keldakraft.no](https://fossekall.keldakraft.no). Access is by invitation.
 
 ## Start here
 
 [Section titled “Start here”](#start-here)
 
-| I want to                                                   | Go to                                      |
-| ----------------------------------------------------------- | ------------------------------------------ |
-| Arrange the first page I see, with the widgets I care about | [Your dashboard](/dashboard/)              |
-| Ask an AI assistant about my plants and sensors             | [Connect an AI assistant](/mcp/)           |
-| See the dashboard widgets inside an AI assistant            | [Widgets in your assistant](/mcp/widgets/) |
+| I want to                                                   | Go to                                                |
+| ----------------------------------------------------------- | ---------------------------------------------------- |
+| Arrange the first page I see, with the widgets I care about | [Your dashboard](/fossekall/dashboard/)              |
+| Ask an AI assistant about my plants and sensors             | [Connect an AI assistant](/fossekall/mcp/)           |
+| See the dashboard widgets inside an AI assistant            | [Widgets in your assistant](/fossekall/mcp/widgets/) |
 
 ## Connect an AI assistant
 
 [Section titled “Connect an AI assistant”](#connect-an-ai-assistant)
 
-Kelda Kraft speaks the Model Context Protocol (MCP), so an assistant such as Claude, OpenAI Codex or pi can read your plants, sensors and vibration readings. It signs in with your GitHub account, for one organization at a time, and it can only read.
+Fossekall speaks the Model Context Protocol (MCP), so an assistant such as Claude, OpenAI Codex or pi can read your plants, sensors and vibration readings. You sign in with the account you use for Fossekall, and it works in one of your organizations at a time. By default it can only read.
 
-* [Connect an AI assistant](/mcp/) explains how it works.
-* Set up [Claude](/mcp/claude/), [OpenAI Codex](/mcp/codex/), [pi](/mcp/pi/) or [another assistant](/mcp/other-clients/).
-* [Tools and limits](/mcp/tools/) lists everything an assistant can ask for.
-* [Troubleshooting](/mcp/troubleshooting/) covers a connection that fails.
+* [Connect an AI assistant](/fossekall/mcp/) explains how it works.
+* Set up [Claude](/fossekall/mcp/claude/), [OpenAI Codex](/fossekall/mcp/codex/), [pi](/fossekall/mcp/pi/) or [another assistant](/fossekall/mcp/other-clients/).
+* [Tools and limits](/fossekall/mcp/tools/) lists everything an assistant can ask for.
+* [Troubleshooting](/fossekall/mcp/troubleshooting/) covers a connection that fails.
 
 # Your dashboard
 
-> The dashboard is the first page you see in Kelda Kraft. It is a grid you arrange yourself from widgets: live vibration readings, an overview of your plants, a…
+> The dashboard is the first page you see in Fossekall. It is a grid you arrange yourself from widgets: live vibration readings, an overview of your plants, a…
 
-The dashboard is the first page you see in Kelda Kraft. It is a grid you arrange yourself from widgets: live vibration readings, an overview of your plants, a count of the sensors that are reporting. What you choose is stored for you, so the dashboard looks the same on every device you sign in from.
+The dashboard is the first page you see in Fossekall. It is a grid you arrange yourself from widgets: live vibration readings, an overview of your plants, a count of the sensors that are reporting. What you choose is stored for you, so the dashboard looks the same on every device you sign in from.
 
-Your widgets are not only on the dashboard. An AI assistant that is connected to Kelda Kraft can show them in a conversation: see [Widgets in your assistant](/mcp/widgets/).
+Your widgets are not only on the dashboard. An AI assistant that is connected to Fossekall can show them in a conversation: see [Widgets in your assistant](/fossekall/mcp/widgets/).
 
 ## Add a widget
 
@@ -69,19 +90,19 @@ The grid has four columns on a wide screen, two on a tablet and one on a phone. 
 
 # Connect an AI assistant
 
-> Kelda Kraft can answer questions about your plants, sensors and vibration readings in an AI assistant such as Claude or Codex. By default the assistant can…
+> Fossekall can answer questions about your plants, sensors and vibration readings in an AI assistant such as Claude or Codex. By default the assistant can only…
 
-Kelda Kraft can answer questions about your plants, sensors and vibration readings in an AI assistant such as Claude or Codex. By default the assistant can only read. It cannot change a plant, a sensor or any setting. When you sign in, you choose what else it may do: write notes and verdicts on a machine’s timeline as you, or, for platform staff, read and act on the fleet of sensors. See [Scopes](/mcp/tools/#scopes).
+Fossekall can answer questions about your plants, sensors and vibration readings in an AI assistant such as Claude or Codex. By default the assistant can only read. It cannot change a plant, a sensor or any setting. When you sign in, you choose what else it may do: write notes and verdicts on a machine’s timeline as you, or, for platform staff, read and act on the fleet of sensors. See [Scopes](/fossekall/mcp/tools/#scopes).
 
 ## How it works
 
 [Section titled “How it works”](#how-it-works)
 
-1. You add your Kelda Kraft address to the assistant, for example `https://fossekall.keldakraft.no/mcp`.
-2. The assistant sends you to Kelda Kraft’s own sign-in service. You sign in with GitHub. The assistant sign-in uses your linked GitHub identity to find your organizations. Signing in to the Kelda Kraft application itself also works with Microsoft or Google, but an assistant connects through GitHub.
+1. You add your Fossekall address to the assistant, for example `https://fossekall.keldakraft.no/mcp`.
+2. The assistant sends you to Fossekall’s own sign-in service. You sign in with GitHub, Google or Microsoft: use the same account as for Fossekall itself, because that is how your organizations are found.
 3. The assistant receives a short-lived sign-in, and renews it for as long as you let it. It works in every organization you belong to.
 
-Nothing is pasted into the assistant and no password or key is stored in it. The sign-in is checked at Kelda Kraft’s edge before any request reaches the application, so a request without a valid sign-in never gets that far.
+Nothing is pasted into the assistant and no password or key is stored in it. The sign-in is checked at Fossekall’s edge before any request reaches the application, so a request without a valid sign-in never gets that far.
 
 ## One organization at a time
 
@@ -93,30 +114,30 @@ One connection serves every organization you belong to, one at a time. A request
 
 [Section titled “Before you start”](#before-you-start)
 
-* Ask whoever runs your Kelda Kraft to turn on AI assistant access (they follow [Hooking up the sign-in service](/mcp/hosting-identity/)). Settings, then AI assistants, shows the addresses to use once it is on.
+* Ask whoever runs your Fossekall to turn on AI assistant access (they follow [Hooking up the sign-in service](/fossekall/mcp/hosting-identity/)). Settings, then AI assistants, shows the addresses to use once it is on.
 * You must be a member of an organization to work in it.
 
 ## Set up your assistant
 
 [Section titled “Set up your assistant”](#set-up-your-assistant)
 
-* [Claude](/mcp/claude/)
-* [OpenAI Codex](/mcp/codex/)
-* [pi](/mcp/pi/)
-* [Other assistants, scripts and CI](/mcp/other-clients/)
-* Microsoft 365 Copilot is not available yet. It needs a sign-in registration that Kelda Kraft does not offer.
+* [Claude](/fossekall/mcp/claude/)
+* [OpenAI Codex](/fossekall/mcp/codex/)
+* [pi](/fossekall/mcp/pi/)
+* [Other assistants, scripts and CI](/fossekall/mcp/other-clients/)
+* Microsoft 365 Copilot is not available yet. It needs a sign-in registration that Fossekall does not offer.
 
 ## What the assistant can do
 
 [Section titled “What the assistant can do”](#what-the-assistant-can-do)
 
-The assistant can answer questions about your organization, its plants, sensors and readings, and show the dashboard’s widgets in the conversation: see [Widgets in your assistant](/mcp/widgets/). Every tool is listed in [Tools and limits](/mcp/tools/). If something does not work, see [Troubleshooting](/mcp/troubleshooting/).
+The assistant can answer questions about your organization, its plants, sensors and readings, and show the dashboard’s widgets in the conversation: see [Widgets in your assistant](/fossekall/mcp/widgets/). Every tool is listed in [Tools and limits](/fossekall/mcp/tools/). If something does not work, see [Troubleshooting](/fossekall/mcp/troubleshooting/).
 
 # Claude
 
-> You need your Kelda Kraft MCP address from Settings, AI assistants. It ends in /mcp.
+> You need your Fossekall MCP address from Settings, AI assistants. It ends in /mcp.
 
-You need your Kelda Kraft MCP address from Settings, AI assistants. It ends in `/mcp`.
+You need your Fossekall MCP address from Settings, AI assistants. It ends in `/mcp`.
 
 ## Claude Code
 
@@ -126,9 +147,9 @@ You need your Kelda Kraft MCP address from Settings, AI assistants. It ends in `
 claude mcp add --transport http kelda-kraft https://fossekall.keldakraft.no/mcp
 ```
 
-Then run `/mcp` inside Claude Code, choose `kelda-kraft`, and select **Authenticate**. A browser opens at the Kelda Kraft sign-in. Sign in and approve. Claude Code stores and renews the sign-in itself.
+Then run `/mcp` inside Claude Code, choose `kelda-kraft`, and select **Authenticate**. A browser opens at the Fossekall sign-in. Sign in and approve. Claude Code stores and renews the sign-in itself.
 
-Connect once for each organization. Give each its own name, for example `kelda-kraft-north` and `kelda-kraft-south`. A connection cannot change its organization; to move between them, use the other connection. Ask “Which organizations am I in?” and the assistant calls `list_organizations`.
+One connection covers every organization you belong to. Ask “Which organizations am I in?” and the assistant calls `list_organizations`. Ask it to switch to another, and your next calls work there. See [One organization at a time](/fossekall/mcp/#one-organization-at-a-time).
 
 ### From the plugin marketplace
 
@@ -145,7 +166,7 @@ The `kelda-kraft` plugin adds the same server. Set `KELDA_KRAFT_MCP_URL` to your
 
 [Section titled “Claude Desktop and claude.ai”](#claude-desktop-and-claudeai)
 
-Add a custom connector (Settings, Connectors, Add custom connector) with your MCP address. Claude opens the Kelda Kraft sign-in. Approve.
+Add a custom connector (Settings, Connectors, Add custom connector) with your MCP address. Claude opens the Fossekall sign-in. Approve.
 
 Which Claude plans allow custom connectors is decided by Anthropic and can change. If your plan does not offer them, use Claude Code.
 
@@ -163,9 +184,9 @@ Remove the server in Claude (`claude mcp remove kelda-kraft`, or delete the conn
 
 # OpenAI Codex
 
-> You need your Kelda Kraft MCP address from Settings, AI assistants. It ends in /mcp.
+> You need your Fossekall MCP address from Settings, AI assistants. It ends in /mcp.
 
-You need your Kelda Kraft MCP address from Settings, AI assistants. It ends in `/mcp`.
+You need your Fossekall MCP address from Settings, AI assistants. It ends in `/mcp`.
 
 Add the server to `~/.codex/config.toml`:
 
@@ -180,15 +201,15 @@ Then sign in:
 codex mcp login kelda-kraft
 ```
 
-A browser opens at the Kelda Kraft sign-in. Sign in and approve. Codex stores and renews the sign-in.
+A browser opens at the Fossekall sign-in. Sign in and approve. Codex stores and renews the sign-in.
 
-Connect once for each organization, with a different server name for each.
+One connection covers every organization you belong to. Ask the assistant to switch when you want another: see [One organization at a time](/fossekall/mcp/#one-organization-at-a-time).
 
 ## If the sign-in does not work
 
 [Section titled “If the sign-in does not work”](#if-the-sign-in-does-not-work)
 
-Sign-in for MCP servers in Codex depends on your Codex version. Run `codex mcp --help` to see whether `login` exists. If it does not, update Codex. There is no way to paste a long-lived key instead: Kelda Kraft does not issue one, on purpose.
+Sign-in for MCP servers in Codex depends on your Codex version. Run `codex mcp --help` to see whether `login` exists. If it does not, update Codex. There is no way to paste a long-lived key instead: Fossekall does not issue one, on purpose.
 
 ## Check it works
 
@@ -274,7 +295,7 @@ curl -s https://fossekall.keldakraft.no/.well-known/oauth-protected-resource/mcp
 curl -s https://identity.keldakraft.no/.well-known/openid-configuration
 ```
 
-Expect the issuer in both. Then connect an assistant as described in [Claude](/mcp/claude/), [OpenAI Codex](/mcp/codex/) or [pi](/mcp/pi/), and ask which plants the organization has.
+Expect the issuer in both. Then connect an assistant as described in [Claude](/fossekall/mcp/claude/), [OpenAI Codex](/fossekall/mcp/codex/) or [pi](/fossekall/mcp/pi/), and ask which plants the organization has.
 
 ## What is not proven yet
 
@@ -289,29 +310,29 @@ If one of them fails, `troubleshooting.md` and the Identity pod’s log are the 
 
 # Other assistants, scripts and CI
 
-> Any assistant that supports a remote MCP server with OAuth sign-in works with just your Kelda Kraft address, for example Cursor, VS Code, and the custom…
+> Any assistant that supports a remote MCP server with OAuth sign-in works with just your Fossekall address, for example Cursor, VS Code, and the custom…
 
 ## Other assistants
 
 [Section titled “Other assistants”](#other-assistants)
 
-Any assistant that supports a **remote MCP server with OAuth sign-in** works with just your Kelda Kraft address, for example Cursor, VS Code, and the custom connector in Claude Desktop. The assistant finds the sign-in itself from `https://fossekall.keldakraft.no/.well-known/oauth-protected-resource/mcp`.
+Any assistant that supports a **remote MCP server with OAuth sign-in** works with just your Fossekall address, for example Cursor, VS Code, and the custom connector in Claude Desktop. The assistant finds the sign-in itself from `https://fossekall.keldakraft.no/.well-known/oauth-protected-resource/mcp`.
 
-An assistant that can only send a fixed header or API key cannot connect. Kelda Kraft does not issue static keys, on purpose.
+An assistant that can only send a fixed header or API key cannot connect. Fossekall does not issue static keys, on purpose.
 
-Microsoft 365 Copilot is not available yet. It needs a sign-in registration that Kelda Kraft does not offer.
+Microsoft 365 Copilot is not available yet. It needs a sign-in registration that Fossekall does not offer.
 
 ## Scripts and CI
 
 [Section titled “Scripts and CI”](#scripts-and-ci)
 
-A script has no browser, and the sign-in service has no unattended credential for a person, so unattended access is not available today. Use an assistant that you have signed in, or read the data in Kelda Kraft itself.
+A script has no browser, and the sign-in service has no unattended credential for a person, so unattended access is not available today. Use an assistant that you have signed in, or read the data in Fossekall itself.
 
 # pi
 
-> You need your Kelda Kraft MCP address from Settings, AI assistants. It ends in /mcp.
+> You need your Fossekall MCP address from Settings, AI assistants. It ends in /mcp.
 
-You need your Kelda Kraft MCP address from Settings, AI assistants. It ends in `/mcp`.
+You need your Fossekall MCP address from Settings, AI assistants. It ends in `/mcp`.
 
 pi talks to MCP servers through its MCP adapter. Install the server and let the adapter run the sign-in:
 
@@ -329,9 +350,9 @@ Or add it by hand to `~/.pi/agent/mcp.json`, or to `.pi/mcp.json` in a trusted p
 }
 ```
 
-A browser opens at the Kelda Kraft sign-in. Sign in and approve. The adapter stores and renews the sign-in. Nothing secret is in the file.
+A browser opens at the Fossekall sign-in. Sign in and approve. The adapter stores and renews the sign-in. Nothing secret is in the file.
 
-Connect once for each organization, with a different server name for each, for example `kelda-kraft-north` and `kelda-kraft-south`.
+One connection covers every organization you belong to. Ask the assistant to switch when you want another: see [One organization at a time](/fossekall/mcp/#one-organization-at-a-time).
 
 ## Check it works
 
@@ -341,7 +362,7 @@ Ask: “Which plants does my organization have?”
 
 # Tools and limits
 
-> Reference for the Kelda Kraft MCP server address, sign-in, tools and HTTP status codes.
+> Reference for the Fossekall MCP server address, sign-in, tools and HTTP status codes.
 
 ## Server
 
@@ -351,11 +372,11 @@ Ask: “Which plants does my organization have?”
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Address      | `https://YOUR-ADDRESS/mcp`, shown under Settings, AI assistants                                                                                                                                                                                                     |
 | Transport    | MCP streamable HTTP. Every request stands alone, with no session and no server-initiated messages.                                                                                                                                                                  |
-| Sign-in      | OAuth 2.1 with authorization code and PKCE, at the Kelda Kraft sign-in service. The access token is short-lived and is sent in the `Authorization` header.                                                                                                          |
-| Organization | One per sign-in. The sign-in names the organization you chose; a request cannot ask for another. To use another organization, connect again and choose it.                                                                                                          |
+| Sign-in      | OAuth 2.1 with authorization code and PKCE, at the Fossekall sign-in service. The access token is short-lived and is sent in the `Authorization` header.                                                                                                            |
+| Organization | One at a time. A sign-in covers every organization you belong to, and each call works in one of them: see [Organizations](#organizations).                                                                                                                          |
 | Access       | What the assistant may do is what you approve at sign-in: see [Scopes](#scopes). Reading the organization needs only the read scope. Writing timeline notes and verdicts needs the timeline scope. The `fleet_` tools need a fleet scope and platform staff rights. |
 
-The sign-in is checked at Kelda Kraft’s edge, before the request reaches the application. The application does not check credentials itself.
+The sign-in is checked at Fossekall’s edge, before the request reaches the application. The application does not check credentials itself.
 
 ## Scopes
 
@@ -407,7 +428,7 @@ Use a `unit` id from `list_plants`. These four tools require organization member
 
 [Section titled “Tools from modules”](#tools-from-modules)
 
-The tools above are offered in every organization. Each module your organization has switched on adds its own, and they appear in the tool list as the modules are deployed, with no change to Kelda Kraft itself. They only read, they work in the same organization as every other call, and they show you what the module shows you in the dashboard.
+The tools above are offered in every organization. Each module your organization has switched on adds its own, and they appear in the tool list as the modules are deployed, with no change to Fossekall itself. They only read, they work in the same organization as every other call, and they show you what the module shows you in the dashboard.
 
 | Tool                     | Offered by                              | Returns                                                                                                                                                                |
 | ------------------------ | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -417,9 +438,9 @@ The tools above are offered in every organization. Each module your organization
 | `explain_machine_status` | Status overview, an experimental module | Why one machine has its status: five lines with their figures, and which of them could not be assessed. Takes the `unit` id from `get_machine_status` or `list_plants` |
 | `explain_status_words`   | Status overview, an experimental module | What every status, suggested action and term means                                                                                                                     |
 
-The tools of an experimental module are offered only to those who are shown experimental modules. The three about a machine’s status answer in the language you chose in Kelda Kraft, with the code beside each text, and say with every answer that the status is under testing and is not a diagnosis.
+The tools of an experimental module are offered only to those who are shown experimental modules. The three about a machine’s status answer in the language you chose in Fossekall, with the code beside each text, and say with every answer that the status is under testing and is not a diagnosis.
 
-A module’s tool takes the arguments the module declares, and nothing else: an argument it does not declare is refused. A list a module returns comes back as `items`. A list longer than 500 rows is cut, and the result then says `truncated` and the `total`. If a module is down the tool says so; the other tools keep working. See [Widgets in your assistant](/mcp/widgets/#modules-add-their-own).
+A module’s tool takes the arguments the module declares, and nothing else: an argument it does not declare is refused. A list a module returns comes back as `items`. A list longer than 500 rows is cut, and the result then says `truncated` and the `total`. If a module is down the tool says so; the other tools keep working. See [Widgets in your assistant](/fossekall/mcp/widgets/#modules-add-their-own).
 
 Parameters:
 
@@ -461,7 +482,7 @@ A sensor is reporting when its newest reading is at most 10 minutes old. A senso
 
 [Section titled “Views”](#views)
 
-The `show_` tools, and the module tools that draw a widget, return data, and each points to a view an assistant that supports MCP Apps can draw in the conversation. [Widgets in your assistant](/mcp/widgets/) shows them. An assistant that does not support MCP Apps receives the data only.
+The `show_` tools, and the module tools that draw a widget, return data, and each points to a view an assistant that supports MCP Apps can draw in the conversation. [Widgets in your assistant](/fossekall/mcp/widgets/) shows them. An assistant that does not support MCP Apps receives the data only.
 
 | Tool                     | View resource                            |
 | ------------------------ | ---------------------------------------- |
@@ -476,11 +497,11 @@ A view carries no data of its own and loads nothing from outside: the host hands
 
 [Section titled “Status codes”](#status-codes)
 
-| Code | Meaning                                                                                                 | What to do                                                                      |
-| ---- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| 401  | No valid sign-in. The response does not say why.                                                        | Sign in again from the assistant. See [Troubleshooting](/mcp/troubleshooting/). |
-| 403  | The sign-in is valid but the call named an organization you are not a member of, or you belong to none. | Send one of the organizations the error lists as the `X-Organization` header.   |
-| 404  | The assistant connection is turned off on this installation, or the address is wrong.                   | Check the address under Settings, AI assistants.                                |
+| Code | Meaning                                                                                                 | What to do                                                                                |
+| ---- | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| 401  | No valid sign-in. The response does not say why.                                                        | Sign in again from the assistant. See [Troubleshooting](/fossekall/mcp/troubleshooting/). |
+| 403  | The sign-in is valid but the call named an organization you are not a member of, or you belong to none. | Send one of the organizations the error lists as the `X-Organization` header.             |
+| 404  | The assistant connection is turned off on this installation, or the address is wrong.                   | Check the address under Settings, AI assistants.                                          |
 
 A 401 carries a `WWW-Authenticate: Bearer` header with a `resource_metadata` address. An assistant that supports MCP authorization follows it to the sign-in service on its own.
 
@@ -492,19 +513,19 @@ Each tool call is recorded in your organization’s event log: the tool, whether
 
 # Troubleshooting
 
-> Fix a Kelda Kraft AI assistant connection that fails with 401, 403 or 404, or that connects but cannot answer or draw a widget.
+> Fix a Fossekall AI assistant connection that fails with 401, 403 or 404, or that connects but cannot answer or draw a widget.
 
-Start with the status code or message your assistant shows. The codes are explained in [Tools and limits](/mcp/tools/#status-codes).
+Start with the status code or message your assistant shows. The codes are explained in [Tools and limits](/fossekall/mcp/tools/#status-codes).
 
 ## The assistant says unauthorized, or 401
 
 [Section titled “The assistant says unauthorized, or 401”](#the-assistant-says-unauthorized-or-401)
 
-There is no valid sign-in. Kelda Kraft gives the same answer whatever the cause.
+There is no valid sign-in. Fossekall gives the same answer whatever the cause.
 
 * Sign in again from the assistant: `/mcp` then **Authenticate** in Claude Code, `codex mcp login kelda-kraft` in Codex, or reconnect the connector in Claude.
-* The sign-in is short-lived and renewed automatically. If you were signed out of GitHub, or your access to the organization changed, it cannot be renewed.
-* The assistant must support OAuth sign-in for remote MCP servers. One that only sends a fixed key cannot connect: Kelda Kraft does not issue one.
+* The sign-in is short-lived and renewed automatically. If you were signed out of the account you signed in with, or your access to the organization changed, it cannot be renewed.
+* The assistant must support OAuth sign-in for remote MCP servers. One that only sends a fixed key cannot connect: Fossekall does not issue one.
 
 ## 403
 
@@ -516,7 +537,7 @@ The sign-in is valid, but you are not a member of any organization, or the call 
 
 [Section titled “insufficient_scope”](#insufficient_scope)
 
-The tool needs a scope you did not approve when the assistant signed in. The answer names it, for example `keldakraft:mcp:timeline.write` for `add_timeline_note`. Sign in again from the assistant and approve it. The scopes are listed under [Scopes](/mcp/tools/#scopes); the fleet scopes also need platform staff rights.
+The tool needs a scope you did not approve when the assistant signed in. The answer names it, for example `keldakraft:mcp:timeline.write` for `add_timeline_note`. Sign in again from the assistant and approve it. The scopes are listed under [Scopes](/fossekall/mcp/tools/#scopes); the fleet scopes also need platform staff rights.
 
 ## 404
 
@@ -528,28 +549,28 @@ The address is wrong, or assistants are not turned on for this installation. Cop
 
 [Section titled “The wrong organization”](#the-wrong-organization)
 
-A call works in the organization named by the `X-Organization` header of its request, otherwise the one you chose last, otherwise your first organization by name. Ask the assistant to switch, for example “switch to Lovenskiold Fossum”; it calls `switch_organization` and your next calls work there until you switch again. `list_organizations` shows which ones you belong to, and every result says which organization served it. A client that sets `X-Organization` still decides each call it sends, so remove the header from the client entry if a switch seems to be ignored. If you left the organization you chose, calls fall back to your first one.
+A call works in the organization named by the `X-Organization` header of its request, otherwise the one you chose last, otherwise your first organization by name. Ask the assistant to switch, for example “switch to Example Power”; it calls `switch_organization` and your next calls work there until you switch again. `list_organizations` shows which ones you belong to, and every result says which organization served it. A client that sets `X-Organization` still decides each call it sends, so remove the header from the client entry if a switch seems to be ignored. If you left the organization you chose, calls fall back to your first one.
 
-If `list_organizations` shows only one organization although you belong to several, the sign-in did not carry your GitHub identity, so the others cannot be listed or entered. Connect again.
+If `list_organizations` shows only one organization although you belong to several, the sign-in did not carry the account you are a member with, so the others cannot be listed or entered. Connect again, with the account you use for Fossekall.
 
 ## Sensors look silent
 
 [Section titled “Sensors look silent”](#sensors-look-silent)
 
-`get_system_status` calls a sensor silent when its newest reading is more than 10 minutes old, or when it has had no reading in the last day. Check the sensor in Kelda Kraft before assuming the assistant is wrong.
+`get_system_status` calls a sensor silent when its newest reading is more than 10 minutes old, or when it has had no reading in the last day. Check the sensor in Fossekall before assuming the assistant is wrong.
 
 ## The assistant connects, but a tool fails
 
 [Section titled “The assistant connects, but a tool fails”](#the-assistant-connects-but-a-tool-fails)
 
-* **An unknown plant.** Use a plant name as shown in Kelda Kraft, or its id. List plants first.
+* **An unknown plant.** Use a plant name as shown in Fossekall, or its id. List plants first.
 * **No readings.** Latest readings include only sensors that reported in the last day.
 
 ## No view appears
 
 [Section titled “No view appears”](#no-view-appears)
 
-The `show_` tools (`show_live_vibration`, `show_sensors_reporting`, `show_plants_overview` and `show_velocity_chart`), and every module tool that draws a widget, always return the data. A tool from a module is missing when your organization has not switched that module on. Drawing it as a [widget](/mcp/widgets/) needs an assistant that supports MCP Apps. Without that support the assistant describes the numbers instead.
+The `show_` tools (`show_live_vibration`, `show_sensors_reporting`, `show_plants_overview` and `show_velocity_chart`), and every module tool that draws a widget, always return the data. A tool from a module is missing when your organization has not switched that module on. Drawing it as a [widget](/fossekall/mcp/widgets/) needs an assistant that supports MCP Apps. Without that support the assistant describes the numbers instead.
 
 If the assistant supports MCP Apps and still shows no widget, ask for the tool by name, for example “use show_live_vibration”. An assistant chooses its tools from your question, and a general question may be answered from a text tool.
 
@@ -567,9 +588,9 @@ Claude on the web and in Claude Desktop connect from the vendor’s servers. An 
 
 # Widgets in your assistant
 
-> Ask your AI assistant to show the Kelda Kraft dashboard widgets (live vibration, sensors reporting, plants overview and a velocity chart) in the conversation.
+> Ask your AI assistant to show the Fossekall dashboard widgets (live vibration, sensors reporting, plants overview and a velocity chart) in the conversation.
 
-The widgets you arrange on your [dashboard](/dashboard/) are also available to an AI assistant. Ask for one and the assistant draws it in the conversation, in the Kelda Kraft look, next to your answer. The data is your own organization’s, read when you ask.
+The widgets you arrange on your [dashboard](/fossekall/dashboard/) are also available to an AI assistant. Ask for one and the assistant draws it in the conversation, in the Kelda Kraft look, next to your answer. The data is your own organization’s, read when you ask.
 
 This works in assistants that support MCP Apps, the part of the Model Context Protocol that lets a tool show a view. An assistant that does not support it still answers: it receives the same data as text and describes it. You do not need to do anything different when you ask.
 
@@ -587,13 +608,13 @@ Say what you want to see. The assistant picks the tool.
 | “What did the analysis find for my sensors?” | `get_engine_results`     | Engine results (a module)              |
 | “Chart the vibration over the last hour.”    | `show_velocity_chart`    | none; a bar chart per sensor over time |
 
-Every tool takes no more than a plant and a time window. [Tools and limits](/mcp/tools/) lists them.
+Every tool takes no more than a plant and a time window. [Tools and limits](/fossekall/mcp/tools/) lists them.
 
 ## Modules add their own
 
 [Section titled “Modules add their own”](#modules-add-their-own)
 
-The dashboard’s widgets come from modules, and so do the widgets in your assistant. A module that offers a tool and a view is found by your assistant the next time it asks what Kelda Kraft offers: nothing is installed in the assistant and Kelda Kraft is not deployed again. A module that is switched off for your organization, or that you may not use, offers nothing to your assistant, exactly as it is missing from your dashboard.
+The dashboard’s widgets come from modules, and so do the widgets in your assistant. A module that offers a tool and a view is found by your assistant the next time it asks what Fossekall offers: nothing is installed in the assistant and Fossekall is not deployed again. A module that is switched off for your organization, or that you may not use, offers nothing to your assistant, exactly as it is missing from your dashboard.
 
 Live vibration, Sensors reporting and the velocity chart are drawn from data the platform holds and are offered in every organization. Plants overview and Engine results come from their modules.
 
@@ -637,10 +658,291 @@ The screenshots on this page show sample plants and readings. Your assistant sho
 
 [Section titled “What a view can and cannot do”](#what-a-view-can-and-cannot-do)
 
-* **It only shows.** A view does not call a tool, send a message or change anything. Kelda Kraft offers no tool that changes a plant, a sensor or a setting.
-* **It carries no data of its own.** The assistant hands the view the result of the tool call that opened it. Only Live vibration reads more: it opens one connection to Kelda Kraft’s own address, and the assistant’s sandbox blocks every other address.
+* **It only shows.** A view does not call a tool, send a message or change anything.
+* **It carries no data of its own.** The assistant hands the view the result of the tool call that opened it. Only Live vibration reads more: it opens one connection to Fossekall’s own address, and the assistant’s sandbox blocks every other address.
 * **Live vibration moves.** The tiles update as readings arrive, the same readings the dashboard shows. The view holds a ticket that the tool handed it with the result: it names your organization and you, it works for 15 minutes, and it can only read live readings. Your assistant’s access is never given to the view, and the stream shows only the plants you may see, for as long as you are a member. When the ticket runs out the view says so; ask again for a fresh one.
 * **It follows your assistant’s theme.** In a dark assistant the view is dark.
-* **It shows one organization.** A view shows what the organization of the call has, the same as every tool. See [one organization at a time](/mcp/#one-organization-at-a-time).
+* **It shows one organization.** A view shows what the organization of the call has, the same as every tool. See [one organization at a time](/fossekall/mcp/#one-organization-at-a-time).
 
-If a view does not appear, see [Troubleshooting](/mcp/troubleshooting/#no-view-appears).
+If a view does not appear, see [Troubleshooting](/fossekall/mcp/troubleshooting/#no-view-appears).
+
+# HydroDB
+
+> HydroDB is Kelda Kraft's database of Norwegian hydropower. Look up plants, owners, reservoirs and licence terms, or ask an AI assistant about them.
+
+HydroDB is Kelda Kraft’s database of Norwegian hydropower. It brings together power plants, owners, reservoirs and licence terms, with the source of every value.
+
+## Start here
+
+[Section titled “Start here”](#start-here)
+
+| I want to                                                                    | Go to                                                                                                                                           |
+| ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Look up a plant, an owner, a reservoir or a licence term, without signing in | [hydrodb.no](https://hydrodb.no/en), open to anyone                                                                                             |
+| Work in the HydroDB Explorer                                                 | [hydrodb.keldakraft.no/utforsk](https://hydrodb.keldakraft.no/utforsk), with an account. While HydroDB is in beta, not every account is let in. |
+| Ask an AI assistant about Norwegian hydropower                               | [HydroDB in an AI assistant](/hydrodb/mcp/), with the same account as the Explorer                                                              |
+
+## Where the data comes from
+
+[Section titled “Where the data comes from”](#where-the-data-comes-from)
+
+The open pages hold openly available data. [About HydroDB](https://hydrodb.no/en/about) lists the sources, their licences and what the figures mean. If you find a mistake, [report it](https://hydrodb.no/en/report-an-error).
+
+# HydroDB in an AI assistant
+
+> Ask an AI assistant such as Claude, ChatGPT, Cursor or VS Code about Norwegian hydropower plants, signed in with your HydroDB account.
+
+HydroDB is Kelda Kraft’s database of Norwegian hydropower: plants and their units, owners, reservoirs, the rules of their concessions and where the water goes. You read it in the HydroDB Explorer at `https://hydrodb.keldakraft.no`. HydroDB also speaks the Model Context Protocol (MCP), so an AI assistant can look things up in it for you while you talk to it. The assistant can only read. It cannot change anything in HydroDB.
+
+## How it works
+
+[Section titled “How it works”](#how-it-works)
+
+1. You add the address `https://hydrodb.keldakraft.no/mcp` to your assistant.
+2. The assistant sends you to HydroDB’s sign-in page. You sign in with the same account you use for the HydroDB Explorer and approve the assistant.
+3. The assistant receives a sign-in for HydroDB that it renews for as long as you let it. Nothing is pasted into the assistant, and no password or key is stored in it.
+
+## What the assistant reads
+
+[Section titled “What the assistant reads”](#what-the-assistant-reads)
+
+What your account reads in the HydroDB Explorer, and nothing more. The assistant reads the same data the Explorer shows you when you are signed in:
+
+* With an ordinary account you read the same data as in the Explorer.
+* If your company has its own HydroDB data and you are a member of its organization in HydroDB, the assistant reads your company’s data, as the Explorer does for you.
+* Kelda Kraft’s own staff are the exception: the assistant reads the data every signed-in account reads. The Explorer’s «View as» choice does not apply to the assistant.
+* If your access changes, for example when you leave your company’s organization, the assistant’s access follows within five minutes.
+
+## Before you start
+
+[Section titled “Before you start”](#before-you-start)
+
+* You need a HydroDB account that can open the Explorer. Sign in at `https://hydrodb.keldakraft.no/utforsk` to check. While HydroDB is in beta, not every account is let in.
+* Your assistant must support remote MCP servers with OAuth sign-in. Claude, ChatGPT, Cursor and VS Code do.
+
+## Next steps
+
+[Section titled “Next steps”](#next-steps)
+
+* [Connect your assistant](/hydrodb/mcp/connect/): Claude, ChatGPT, Cursor and VS Code.
+* [Tools and limits](/hydrodb/mcp/tools/) lists what an assistant can ask for and how often.
+* [Troubleshooting](/hydrodb/mcp/troubleshooting/) covers a connection that fails.
+
+## Privacy
+
+[Section titled “Privacy”](#privacy)
+
+Each tool call is logged with who made it, which assistant, which tool, what it asked for (for a database query, the query itself) and when, but never the answer. How HydroDB handles your personal data, including what an AI assistant’s calls leave behind, is in the privacy notice: [hydrodb.keldakraft.no/personvern](https://hydrodb.keldakraft.no/personvern) (in English: [hydrodb.keldakraft.no/en/privacy](https://hydrodb.keldakraft.no/en/privacy)). What you ask the assistant itself is handled by the assistant’s vendor under its own terms.
+
+# Connect your assistant
+
+> Add HydroDB's MCP address to Claude, ChatGPT, Cursor or VS Code and sign in with your HydroDB account.
+
+The address is the same for every assistant and every reader:
+
+```text
+https://hydrodb.keldakraft.no/mcp
+```
+
+Every assistant below finds HydroDB’s sign-in on its own from that address. When it opens the sign-in page, sign in with your HydroDB account (the one you use for the Explorer) and approve the assistant.
+
+Note
+
+The steps for ChatGPT, Cursor and VS Code have not been tested yet. Write to <contact@keldakraft.no> if one of them does not work.
+
+## Claude
+
+[Section titled “Claude”](#claude)
+
+### claude.ai and Claude Desktop
+
+[Section titled “claude.ai and Claude Desktop”](#claudeai-and-claude-desktop)
+
+1. Open Settings, Connectors, and choose **Add custom connector**.
+2. Name it `HydroDB` and paste the address. Leave the advanced settings empty.
+3. Choose **Connect**. Claude opens HydroDB’s sign-in. Sign in and approve.
+4. In a conversation, turn the HydroDB connector on in the tools menu.
+
+Which Claude plans allow custom connectors is decided by Anthropic and can change. If yours does not, use Claude Code.
+
+### Claude Code
+
+[Section titled “Claude Code”](#claude-code)
+
+```bash
+claude mcp add --transport http hydrodb https://hydrodb.keldakraft.no/mcp
+```
+
+Then run `/mcp` inside Claude Code, choose `hydrodb` and select **Authenticate**. A browser opens at HydroDB’s sign-in. Claude Code stores and renews the sign-in itself.
+
+## ChatGPT
+
+[Section titled “ChatGPT”](#chatgpt)
+
+1. Open Settings, Apps and Connectors. Under Advanced settings, turn on developer mode if your plan requires it for custom connectors.
+2. Choose **Create**, name it `HydroDB`, paste the address and choose OAuth as the authentication.
+3. ChatGPT opens HydroDB’s sign-in. Sign in and approve.
+4. In a conversation, add HydroDB from the tools menu.
+
+Which ChatGPT plans allow custom connectors, and where the setting sits, is decided by OpenAI and can change.
+
+## Cursor
+
+[Section titled “Cursor”](#cursor)
+
+Add HydroDB to `~/.cursor/mcp.json` (every project) or `.cursor/mcp.json` in one project:
+
+```json
+{
+  "mcpServers": {
+    "hydrodb": {
+      "url": "https://hydrodb.keldakraft.no/mcp"
+    }
+  }
+}
+```
+
+Open Cursor’s settings, MCP, and choose **Login** (or **Connect**) beside `hydrodb`. A browser opens at HydroDB’s sign-in.
+
+## VS Code
+
+[Section titled “VS Code”](#vs-code)
+
+Add HydroDB to `.vscode/mcp.json` in a workspace, or run **MCP: Add Server** from the command palette and choose HTTP:
+
+```json
+{
+  "servers": {
+    "hydrodb": {
+      "type": "http",
+      "url": "https://hydrodb.keldakraft.no/mcp"
+    }
+  }
+}
+```
+
+Start the server from the file or the MCP view. VS Code asks to sign in and opens HydroDB’s sign-in in a browser. The tools are then available to Copilot’s agent mode.
+
+## Other assistants
+
+[Section titled “Other assistants”](#other-assistants)
+
+Any assistant that supports a remote MCP server over streamable HTTP with OAuth sign-in works with the address alone. It finds the sign-in at `https://hydrodb.keldakraft.no/.well-known/oauth-protected-resource/mcp`. An assistant that can only send a fixed header or API key cannot connect: HydroDB does not issue keys.
+
+## Check it works
+
+[Section titled “Check it works”](#check-it-works)
+
+Ask: “What does HydroDB hold?” The assistant calls `hydrodb_about`. Then ask about a plant you know by name; the assistant calls `hydrodb_resolve` first to find which plant you mean.
+
+## Disconnect
+
+[Section titled “Disconnect”](#disconnect)
+
+Remove the connector or the server in your assistant. Signing out of the Explorer does not end an assistant’s access: each assistant keeps its own sign-in until you remove it there.
+
+# Tools and limits
+
+> Reference for HydroDB's MCP server: the address, the sign-in, the tools, the limits and the status codes.
+
+## Server
+
+[Section titled “Server”](#server)
+
+| Item      | Value                                                                                                                                                        |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Address   | `https://hydrodb.keldakraft.no/mcp`                                                                                                                          |
+| Transport | MCP streamable HTTP                                                                                                                                          |
+| Sign-in   | OAuth 2.1 with authorization code and PKCE, at HydroDB’s sign-in service, with your HydroDB account. The access token is sent in the `Authorization` header. |
+| Data      | What your account reads in the HydroDB Explorer, and nothing more                                                                                            |
+| Access    | Read-only                                                                                                                                                    |
+
+## Tools
+
+[Section titled “Tools”](#tools)
+
+| Tool                       | Returns                                                                                                                                                                                                                                                                                                                                                                               |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `hydrodb_about`            | What the data you read is: its build, its tables, the limits of each tool and how to cite it                                                                                                                                                                                                                                                                                          |
+| `hydrodb_resolve`          | Which plant, owner or reservoir a name means. The assistant calls it before the other tools, so that a name with several matches is not guessed.                                                                                                                                                                                                                                      |
+| `hydrodb_plant`            | One plant’s record: capacity, head, units, owners and storage, each with where it comes from                                                                                                                                                                                                                                                                                          |
+| `hydrodb_concession_rules` | The rules of a plant’s or reservoir’s concession documents (highest and lowest regulated level, minimum flow, ramping), each with the quoted text, the page and the document’s address                                                                                                                                                                                                |
+| `hydrodb_water_path`       | Where the water goes from a plant or a reservoir, up or down the network, through tunnels, rivers, spills and releases. A connection that is assumed says so.                                                                                                                                                                                                                         |
+| `hydrodb_plant_model`      | The hydraulic model of a plant’s system for dynamic studies, each value marked measured, documented or assumed. Only when the data you read is your company’s own HydroDB data (see “What the assistant reads” on the overview page). What decides is the data your account reads, not the plant you ask about: with any other account every call answers that the model is withheld. |
+| `hydrodb_schema`           | The tables you can read and what each column means                                                                                                                                                                                                                                                                                                                                    |
+| `hydrodb_query`            | The answer to one read-only SQL statement (SQLite `SELECT`, or `WITH ... SELECT`), for counts, filters and joins the other tools do not give                                                                                                                                                                                                                                          |
+
+## Limits
+
+[Section titled “Limits”](#limits)
+
+| Limit                          | Value                                                                                                                                                     |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tool calls                     | 30 in any minute and 600 in any hour, per person. Past a limit the assistant is told how many seconds to wait, and the call can be made again after that. |
+| `hydrodb_query`, per statement | 5 seconds; at most 500 rows (100 unless the assistant asks for more); a cell is cut at 10 kB; an answer is cut at about 250 kB                            |
+| `hydrodb_query`, per day       | 50 000 rows per person per day (UTC)                                                                                                                      |
+
+Starting the connection and listing the tools do not count as tool calls.
+
+## Status codes
+
+[Section titled “Status codes”](#status-codes)
+
+| Code | Meaning                                                                                          | What to do                                                                                 |
+| ---- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| 401  | No valid sign-in                                                                                 | Sign in again from the assistant. See [Troubleshooting](/hydrodb/mcp/troubleshooting/).    |
+| 403  | The sign-in is valid, but the account cannot open HydroDB, or its e-mail address is not verified | Check that the same account opens the Explorer at `https://hydrodb.keldakraft.no/utforsk`. |
+| 503  | The sign-in could not be checked just now                                                        | Try again in a minute.                                                                     |
+
+A 401 carries a `WWW-Authenticate: Bearer` header with a `resource_metadata` address. An assistant that supports MCP authorization follows it to the sign-in on its own.
+
+# Troubleshooting
+
+> Fix a HydroDB AI assistant connection that fails with 401, 403 or 503, or that connects but does not answer as expected.
+
+Start with the status code or message your assistant shows. The codes are explained in [Tools and limits](/hydrodb/mcp/tools/#status-codes).
+
+## The assistant says unauthorized, or 401
+
+[Section titled “The assistant says unauthorized, or 401”](#the-assistant-says-unauthorized-or-401)
+
+There is no valid sign-in. HydroDB gives the same answer whatever the cause.
+
+* Sign in again from the assistant: reconnect the connector in Claude or ChatGPT, `/mcp` then **Authenticate** in Claude Code, or **Login** beside the server in Cursor or VS Code.
+* The assistant must support OAuth sign-in for remote MCP servers. One that only sends a fixed key cannot connect.
+
+## 403
+
+[Section titled “403”](#403)
+
+The sign-in is valid, but the account cannot open HydroDB. While HydroDB is in beta, not every account is let in. Check that the same account opens the Explorer at `https://hydrodb.keldakraft.no/utforsk`; if the Explorer turns it away too, write to <contact@keldakraft.no>. An account whose e-mail address is not verified is also refused: finish the verification from the e-mail you got when you signed up.
+
+## I expected my company’s data
+
+[Section titled “I expected my company’s data”](#i-expected-my-companys-data)
+
+The assistant reads your company’s own data only when your account is a member of your company’s organization in HydroDB, as in the Explorer. Check in the Explorer, signed in with the same account. A change to your membership reaches the assistant within five minutes.
+
+## The assistant is told to wait
+
+[Section titled “The assistant is told to wait”](#the-assistant-is-told-to-wait)
+
+You reached a limit: 30 tool calls in a minute, 600 in an hour, or 50 000 rows from `hydrodb_query` in a day. The assistant is told how long to wait. See [Tools and limits](/hydrodb/mcp/tools/#limits).
+
+## A plant is not found, or the wrong one
+
+[Section titled “A plant is not found, or the wrong one”](#a-plant-is-not-found-or-the-wrong-one)
+
+Ask for the plant by the name it has in the Explorer. The assistant should call `hydrodb_resolve` first; if a name matches several plants, it gets the list and should ask you which one you mean.
+
+## The assistant cannot reach the address
+
+[Section titled “The assistant cannot reach the address”](#the-assistant-cannot-reach-the-address)
+
+Claude and ChatGPT on the web and in their desktop apps connect from the vendor’s servers. A company network that blocks the address does not stop them, but a firewall between your own computer and `hydrodb.keldakraft.no` stops Claude Code, Cursor and VS Code.
+
+## The browser does not open
+
+[Section titled “The browser does not open”](#the-browser-does-not-open)
+
+Over SSH or on a machine without a browser, the sign-in cannot complete through the assistant. Connect from a computer with a browser.
