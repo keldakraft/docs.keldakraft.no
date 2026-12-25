@@ -1,15 +1,15 @@
-# Kelda Kraft for Claude
+# Fossekall for Claude
 
-Ask Claude about your hydropower plants, sensors and vibration readings, and have it draw the dashboard's widgets in the conversation. You sign in at Kelda Kraft with your own account and work in one of your organizations at a time. Claude can only read: it cannot change a plant, a sensor or a setting.
+Ask Claude about your hydropower plants, sensors and vibration readings, and have it draw the dashboard's widgets in the conversation. You sign in to Fossekall, by Kelda Kraft, with your own account and work in one of your organizations at a time. Claude reads, and it can write notes and verdicts on a machine's timeline as you. It cannot change a plant or a setting.
 
 ## What you need
 
-- A Kelda Kraft organization you are a member of.
-- The address of your Kelda Kraft MCP server, which ends in `/mcp`. It is shown in Kelda Kraft under Settings, AI assistants. In Claude Code, set it in `KELDA_KRAFT_MCP_URL` before you install this plugin.
+- A Fossekall organization you are a member of.
+- The address of your Fossekall MCP server, which ends in `/mcp`. It is shown in Fossekall under Settings, AI assistants. In Claude Code, set it in `KELDA_KRAFT_MCP_URL` before you install this plugin.
 
 ## What you can ask
 
-Start with "Which plants does my organization have?". What Claude can do follows the modules your organization has switched on, so the list below is what Kelda Kraft offers today, and an organization sees the part of it that its modules cover.
+Start with "Which plants does my organization have?". What Claude can do follows the modules your organization has switched on, so the list below is what Fossekall offers today, and an organization sees the part of it that its modules cover.
 
 ### Every organization
 
@@ -51,4 +51,4 @@ The status of each machine, why it says so and what the words mean.
 
 ## Privacy
 
-Claude receives only what you ask for, from the organization you are working in. Every call is made as you, and Kelda Kraft keeps a record of which tool was called and by whom, never the answer. See the Kelda Kraft documentation at https://docs.keldakraft.no/mcp/ for the sign-in, the limits and how to disconnect.
+Claude receives only what you ask for, from the organization you are working in. Every call is made as you, and Fossekall keeps a record of which tool was called and by whom, never the answer. See the documentation at https://docs.keldakraft.no/fossekall/mcp/ for the sign-in, the limits and how to disconnect.

@@ -1,23 +1,23 @@
 ---
 name: kelda-kraft
-description: Use when the user asks about their hydropower plants, sensors, vibration readings, sensor health or the Kelda Kraft dashboard widgets, and the Kelda Kraft connector is available.
+description: Use when the user asks about their hydropower plants, sensors, vibration readings, sensor health or the Fossekall dashboard widgets, and the Fossekall connector (by Kelda Kraft) is available.
 ---
 
-# Kelda Kraft
+# Fossekall
 
-Kelda Kraft monitors the machines of hydropower plants. The connector answers questions about one organization at a time and can draw the dashboard's widgets in the conversation. As a signed-in organization member, you can read the machine timeline, write timeline notes and give or change verdicts on warnings. These tools do not control plants or change sensors or settings.
+Fossekall, by Kelda Kraft, monitors the machines of hydropower plants. The connector answers questions about one organization at a time and can draw the dashboard's widgets in the conversation. As a signed-in organization member, you can read the machine timeline, write timeline notes and give or change verdicts on warnings. These tools do not control plants or change sensors or settings.
 
 ## How to use it
 
 1. Start with `get_organization` to learn which organization the call works in, then `list_plants`. Every result says which organization served it; say so when it matters to the answer.
 2. Ask for what the question needs, not for everything. Velocity is RMS in mm/s. A sensor is reporting when it sent a reading in the last 10 minutes.
 3. When the user asks to see something, call the tool that draws it (a tool whose description says it draws a view). The host shows the widget when it supports MCP Apps; the tool always returns the data too, so describe the numbers when no widget appears.
-4. A person may belong to several organizations. `list_organizations` shows them. Which one a call works in is chosen by the client's `X-Organization` header before the call reaches the server, so tell the user to connect once for each organization rather than trying to switch.
+4. A person may belong to several organizations. `list_organizations` shows them. A call works in the organization named by the client's `X-Organization` header, otherwise the one the user last chose, otherwise their first by name. When the user asks for another one, call `switch_organization`; the next call works there.
 5. If a tool the user expects is missing, the organization has not switched on the module that offers it. Say that, do not guess an answer.
 
 ## What the connector offers
 
-The platform's own tools are offered in every organization. Each module an organization has switched on adds its own tools and views, so the list below is everything Kelda Kraft offers and an organization sees the part its modules cover.
+The platform's own tools are offered in every organization. Each module an organization has switched on adds its own tools and views, so the list below is everything Fossekall offers and an organization sees the part its modules cover.
 
 ### Every organization
 
@@ -61,4 +61,4 @@ The status of each machine, why it says so and what the words mean.
 
 - One organization per call. Never combine answers from two organizations into one figure.
 - A list longer than 500 rows is cut and says so (`truncated` and `total`); say that the answer is partial.
-- Do not offer to change plants, sensors, thresholds or alarms. Direct the user to Kelda Kraft for that.
+- Do not offer to change plants, sensors, thresholds or alarms. Direct the user to Fossekall for that.
