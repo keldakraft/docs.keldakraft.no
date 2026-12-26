@@ -55,9 +55,20 @@ Fossekall speaks the Model Context Protocol (MCP), so an assistant such as Claud
 
 # Your dashboard
 
-> The dashboard is the first page you see in Fossekall. It is a grid you arrange yourself from widgets: live vibration readings, an overview of your plants, a…
+> The dashboard is the first page you see in Fossekall. It is a grid of widgets: how the machines are, how many sensors are reporting, the live vibration…
 
-The dashboard is the first page you see in Fossekall. It is a grid you arrange yourself from widgets: live vibration readings, an overview of your plants, a count of the sensors that are reporting. What you choose is stored for you, so the dashboard looks the same on every device you sign in from.
+The dashboard is the first page you see in Fossekall. It is a grid of widgets: how the machines are, how many sensors are reporting, the live vibration readings, an overview of your plants. Your organization starts with a dashboard that is already filled, so there is something to look at the first time you sign in. What is arranged is stored, so the dashboard looks the same on every device you sign in from.
+
+## The organization’s dashboard and your own
+
+[Section titled “The organization’s dashboard and your own”](#the-organizations-dashboard-and-your-own)
+
+There are two dashboards, and the menu at the top of the page chooses which one you look at.
+
+* **Organization dashboard.** The one everybody in your organization sees. It is what you see until you have arranged one of your own. Only administrators change it.
+* **Personal dashboard.** Yours alone. You arrange it the way you want it, and nobody else sees it.
+
+A new organization starts with the dashboard Kelda has made the default. An administrator can arrange it from there, and **Reset to default** brings back what Kelda made. **Reset to default** on your personal dashboard clears it, so you see the organization’s again.
 
 Your widgets are not only on the dashboard. An AI assistant that is connected to Fossekall can show them in a conversation: see [Widgets in your assistant](/fossekall/mcp/widgets/).
 
@@ -69,11 +80,13 @@ Choose **Add widget**. Each widget is a card that says what it shows and which s
 
 ![The Add a widget dialog with three cards: Live vibration, Plants and Sensors reporting. Each says what it shows and the sizes it comes in.](/_astro/dashboard-add-widget.COuSdh5f_C0F6u.webp)
 
-Add as many as you like. Here the Plants widget is on the dashboard: one card for each plant, with how many sensors it has.
+Add as many as you like. The Plants widget, for example, has a line for each plant with how many sensors it has. Here is the dashboard a new organization starts with.
 
-![A dashboard with the Plants widget, showing one plant with four sensors.](/_astro/dashboard.Hs2P8qSJ_KqLMd.webp)
+![The dashboard a new organization starts with, with how the machines are, how many sensors are reporting, and what each sensor measures.](/_astro/dashboard.Hs2P8qSJ_KqLMd.webp)
 
 Live vibration and Sensors reporting show what the sensors are sending right now, so they have something to show once a sensor on one of your plants reports. See [Widgets in your assistant](/fossekall/mcp/widgets/) for what they look like.
+
+Live vibration names each sensor by its machine and its measurement position, with the plant’s name first when you have several plants. A plant’s only machine goes by the plant’s name. When there is not room for every sensor, the last line says how many more there are and how many of those have sent nothing new, and leads to **Sensors**. Make the widget larger to see more of them, or choose which sensors it shows in its settings.
 
 If the list is empty, no widgets have been made available to your organization yet. They are switched on by the platform’s operator.
 
@@ -115,9 +128,9 @@ The screenshots in these guides show an invented plant, so no real plant or pers
 
 [Section titled “The dashboard”](#the-dashboard)
 
-The first page you see is your [dashboard](/fossekall/dashboard/). You choose what is on it, and it looks the same on every device you sign in from.
+The first page you see is your [dashboard](/fossekall/dashboard/). It is filled from the start with what your organization begins with, you can arrange one of your own, and it looks the same on every device you sign in from.
 
-![The dashboard with the Plants widget, which lists each plant and how many sensors it has.](/_astro/dashboard.Hs2P8qSJ_KqLMd.webp)
+![The dashboard a new organization starts with, with how the machines are, how many sensors are reporting, and what each sensor measures.](/_astro/dashboard.Hs2P8qSJ_KqLMd.webp)
 
 ## The navigation
 
