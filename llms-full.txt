@@ -395,7 +395,7 @@ Expect the issuer in both. Then connect an assistant as described in [Claude](/f
 
 * The Identity container starting against the real MongoDB, fence log and Chronicle.
 * The Chronicle CA reaching the image through `SSL_CERT_DIR`.
-* The callback Ingress reaching Core with the `Authorization` header intact. If it does not, the callback answers `401` and the sign-in cannot list organizations.
+* The callback reaching Core with the `Authorization` header intact. No Ingress routes it past the AuthProxy any more (#613), and the AuthProxy removes that header on a path it serves without a session, so the callback answers `401` and the sign-in cannot list organizations until the AuthProxy forwards the header on that one path.
 * Which networks to trust for forwarded headers (`identityTrustedNetworks`).
 
 If one of them fails, `troubleshooting.md` and the Identity pod’s log are the first places to look.
