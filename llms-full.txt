@@ -78,11 +78,11 @@ Your widgets are not only on the dashboard. An AI assistant that is connected to
 
 Choose **Add widget**. Each widget is a card that says what it shows and which sizes it comes in. Choosing one puts it at the end of your dashboard, in the size it is meant to be seen in.
 
-![The Add a widget dialog with three cards: Live vibration, Plants and Sensors reporting. Each says what it shows and the sizes it comes in.](/_astro/dashboard-add-widget.COuSdh5f_C0F6u.webp)
+![The Add a widget dialog with three cards: Live vibration, Plants and Sensors reporting. Each says what it shows and the sizes it comes in.](/_astro/dashboard-add-widget.Di6NppZB_MbQgO.webp)
 
 Add as many as you like. The Plants widget, for example, has a line for each plant with how many sensors it has. Here is the dashboard a new organization starts with.
 
-![The dashboard a new organization starts with, with how the machines are, how many sensors are reporting, and what each sensor measures.](/_astro/dashboard.Hs2P8qSJ_KqLMd.webp)
+![The dashboard a new organization starts with, with how the machines are, how many sensors are reporting, and what each sensor measures.](/_astro/dashboard.DfTDRV5V_2e8uK2.webp)
 
 Live vibration and Sensors reporting show what the sensors are sending right now, so they have something to show once a sensor on one of your plants reports. See [Widgets in your assistant](/fossekall/mcp/widgets/) for what they look like.
 
@@ -100,7 +100,7 @@ Choose **Arrange** and every widget shows what you can do with it:
 * **Resize it.** The row of small squares at the bottom shows the sizes the widget supports, each drawn as the part of the grid it covers. A widget only comes in the sizes it supports, so the grid always stays even. A taller widget usually shows more detail.
 * **Remove it.** Use the bin. You can add it again at any time.
 
-![The dashboard in arrange mode, where each widget can be moved, resized or removed.](/_astro/dashboard-arrange.CCEvUUID_Z2wcAw6.webp)
+![The dashboard in arrange mode, where each widget can be moved, resized or removed.](/_astro/dashboard-arrange.kXN575Eq_rkQnM.webp)
 
 Choose **Done** when you are finished.
 
@@ -130,7 +130,7 @@ The screenshots in these guides show an invented plant, so no real plant or pers
 
 The first page you see is your [dashboard](/fossekall/dashboard/). It is filled from the start with what your organization begins with, you can arrange one of your own, and it looks the same on every device you sign in from.
 
-![The dashboard a new organization starts with, with how the machines are, how many sensors are reporting, and what each sensor measures.](/_astro/dashboard.Hs2P8qSJ_KqLMd.webp)
+![The dashboard a new organization starts with, with how the machines are, how many sensors are reporting, and what each sensor measures.](/_astro/dashboard.DfTDRV5V_2e8uK2.webp)
 
 ## The navigation
 
@@ -155,7 +155,7 @@ Administrators of an organization also have **Organization settings**, described
 
 The timeline is where most questions about a machine end up. It shows when the machine ran and stopped, what the sensors reported, and the notes and warnings that belong to that time.
 
-![The timeline of a turbine unit: machine state as a coloured bar, with warnings, sensors and notes above it.](/_astro/timeline.BZLi0RVG_Z16476W.webp)
+![The timeline of a turbine unit: machine state as a coloured bar, with warnings, sensors and notes above it.](/_astro/timeline.C928ZzVc_2iIEEp.webp)
 
 ## The account menu
 
@@ -163,7 +163,7 @@ The timeline is where most questions about a machine end up. It shows when the m
 
 Choose your initials at the top right to open the account menu.
 
-![The account menu with Organization settings, What's new, Privacy policy, Language, Experimental modules, light and dark appearance and Sign out.](/_astro/account-menu.DITVV54l_23Jmzf.webp)
+![The account menu with Organization settings, What's new, Privacy policy, Language, Experimental modules, light and dark appearance and Sign out.](/_astro/account-menu.DTtVDcpx_SpYIk.webp)
 
 * **Organization settings** is for administrators.
 * **Language** is your own choice, English or Norwegian. It is saved for you and used on the screen, in the messages Fossekall gives you and in the emails it sends you.
@@ -764,7 +764,7 @@ If a view does not appear, see [Troubleshooting](/fossekall/mcp/troubleshooting/
 
 The monthly report sums up one complete month for each machine of a plant. It is the page to open when you want to know how the month went, or to print for a meeting. Open **Monthly report** in the navigation.
 
-![The monthly report for Unit 1 in November: one square for each day coloured by status, the machine's starts and stops, the data coverage and the month's warnings.](/_astro/monthly-report.C8fbOO35_jim8f.webp)
+![The monthly report for Unit 1 in November: one square for each day coloured by status, the machine's starts and stops, the data coverage and the month's warnings.](/_astro/monthly-report.jhwRjlIo_ZDIO9W.webp)
 
 ## Choose the plant and the month
 
@@ -861,7 +861,7 @@ You can also associate a sensor with the organization by its MAC address, and di
 
 The sensors page lists every sensor installed on your plants. Open it when you want to know whether the data behind the other pages can be trusted. Open **Sensors** in the navigation.
 
-![The sensors page: one row for each sensor, with its plant and turbine unit, status, last reading, position and address.](/_astro/sensors.SWRnocbK_Z2j7E5i.webp)
+![The sensors page: one row for each sensor, with its plant and turbine unit, status, last reading, position and address.](/_astro/sensors.CrYYlT1F_25hs5R.webp)
 
 ## What each row says
 
@@ -914,7 +914,7 @@ No sensor is installed yet. An administrator installs a sensor on a turbine unit
 
 The timeline shows one turbine unit over a stretch of time, up to 35 days. It answers “what has this machine been doing, and did anything happen to it?” in one place. Open **Timeline** in the navigation.
 
-![The timeline of Unit 1: a state bar of running and stopped periods, with lanes for warnings, sensors and notes above it, and the last start compared with earlier starts below.](/_astro/timeline.BZLi0RVG_Z16476W.webp)
+![The timeline of Unit 1: a state bar of running and stopped periods, with lanes for warnings, sensors and notes above it, and the last start compared with earlier starts below.](/_astro/timeline.C928ZzVc_2iIEEp.webp)
 
 ## Choose what to look at
 
@@ -922,7 +922,7 @@ The timeline shows one turbine unit over a stretch of time, up to 35 days. It an
 
 Choose **Filter** to pick the plant, the turbine unit and the time window. A window is 1 hour, 1 day, 1 week, 2 weeks or 4 weeks, and the timeline asks for at most 35 days.
 
-![The filter, with Plant, Turbine unit and Time window.](/_astro/timeline-filter.lCWTaLtR_20CqWc.webp)
+![The filter, with Plant, Turbine unit and Time window.](/_astro/timeline-filter.DxuzlB8T_2rGqY5.webp)
 
 The timeline opens on the first unit of your first plant, so there is something to read straight away.
 
@@ -947,7 +947,7 @@ Drag across the timeline to zoom in on a period. Click it to pick a time for a n
 
 Select an event, in a lane or in the table below, and its details appear. Each status change says what the analysis found, why, and what to do about it, in plain words. For example, a machine that is starting or stopping is not checked, because its vibration is not meaningful then. A machine that has not been seen before in a given way of running is “learning”, and is not judged yet.
 
-![The timeline with the note about the guide bearing selected, and its text shown under the lanes.](/_astro/timeline-event.CXeaOH0f_1I92ED.webp)
+![The timeline with the note about the guide bearing selected, and its text shown under the lanes.](/_astro/timeline-event.DprHTbO4_1TBQRM.webp)
 
 The table lists every event in the window. Use **Search events** to narrow it.
 
