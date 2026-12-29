@@ -772,6 +772,8 @@ The monthly report sums up one complete month for each machine of a plant. It is
 
 Choose **Filter** to pick the plant and unit, and pick the month next to it. Only complete months are offered, so the numbers do not change after the month ends. **Print** gives a copy for paper, with the plant, the month and the day it was produced in the footer.
 
+The plant and unit you chose are remembered in this browser, and so is an earlier month if you picked one. Pick the latest month to have the report move on as new months are complete. A link to the report of a plant shows what the link says.
+
 ## Status days
 
 [Section titled “Status days”](#status-days)
@@ -817,7 +819,7 @@ Use **Monthly report emails** to turn the email of the report to you on or off. 
 
 > Administrators of a Fossekall organization invite and remove members and register plants, turbine units and sensors.
 
-Organization settings is for the administrators of an organization. Open it from the [account menu](/fossekall/getting-started/#the-account-menu). The list on the left has Members, Plants, Alarms and AI assistants, and each page works the same way: tabs along the top, and a table with a search box, sortable columns and a paginator. Choose a row, then choose what to do with it.
+Organization settings is for the administrators of an organization. Open it from the [account menu](/fossekall/getting-started/#the-account-menu). The list on the left has Members, Plants, Alarms and AI assistants, and each page works the same way: tabs along the top, and a table with a search box, sortable columns and a paginator. Choose a row, then choose what to do with it. What you choose under **Filter** on Members and Alarms is remembered in this browser for the next time.
 
 ## Members
 
@@ -880,7 +882,7 @@ The sensors page lists every sensor installed on your plants. Open it when you w
 | Transport                    | How the readings reach Fossekall.                                                                                           |
 | Installation                 | The number of the installation the sensor belongs to.                                                                       |
 
-Use **Filter** and the search box to narrow the list, for example to one plant.
+Use **Filter** and the search box to narrow the list, for example to one plant. What you choose under **Filter** is remembered in this browser, so the list is narrowed the same way when you come back. The search text is not remembered.
 
 ## Status
 
@@ -924,7 +926,7 @@ Choose **Filter** to pick the plant, the turbine unit and the time window. A win
 
 ![The filter, with Plant, Turbine unit and Time window.](/_astro/timeline-filter.DxuzlB8T_2rGqY5.webp)
 
-The timeline opens on the first unit of your first plant, so there is something to read straight away.
+The first time, the timeline opens on the first unit of your first plant, so there is something to read straight away. After that it opens on the plant, turbine unit and time window you chose last, which are remembered in this browser. A link to the timeline of a unit opens that unit and does not change what is remembered. Neither does zooming by dragging.
 
 ## Read the timeline
 
