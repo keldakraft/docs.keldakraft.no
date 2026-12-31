@@ -333,7 +333,7 @@ The issuer is the exact string Identity signs into every token, with the trailin
 [Section titled “2. Create what only a person can (human)”](#2-create-what-only-a-person-can-human)
 
 1. Nothing to point and no sign-in app to change: Identity has no address and no sign-in of its own. The application’s AuthProxy signs people in, with the providers the application already offers, and tells Identity who they are. `identity.keldakraft.no` is no longer used and can be removed from DNS.
-2. Create the **key store**: the offline signing material, as the Kubernetes Secret `keldakraft-identity-keys` in the application’s namespace. Create it by hand so no key enters Pulumi state. The format is in the Cratis Identity image contract.
+2. Create the **key store**: the offline signing material, as the Kubernetes Secret `keldakraft-assistants-identity-keys` (never `keldakraft-identity-keys`, which the Stage Manager operator writes its own keys into) in the application’s namespace. Create it by hand so no key enters Pulumi state. The format is in the Cratis Identity image contract.
 3. Choose the **security owners**: the GitHub subjects that administer the instance.
 4. Make a shared secret of at least 32 characters for the tenants callback.
 
