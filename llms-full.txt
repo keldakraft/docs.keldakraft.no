@@ -898,6 +898,14 @@ Use **Filter** and the search box to narrow the list, for example to one plant. 
 
 A sensor that has gone silent stays on the list, so a missing sensor is never mistaken for a healthy one.
 
+## Scan the label on a sensor
+
+[Section titled “Scan the label on a sensor”](#scan-the-label-on-a-sensor)
+
+A sensor has a label with a code. Point a phone’s camera at it, and it opens that sensor in Fossekall: where it is registered, whether it sends, and how it sits. If you are signed out, you sign in first.
+
+If you belong to more than one organization and the sensor is not registered in the one you are signed in to, you are asked which organization owns the machine, so that the sensor is not registered twice.
+
 ## Open the timeline of a unit
 
 [Section titled “Open the timeline of a unit”](#open-the-timeline-of-a-unit)
