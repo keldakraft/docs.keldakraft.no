@@ -110,6 +110,8 @@ Choose **Done** when you are finished.
 
 Which widgets you can use depends on what has been made available to your organization and to you. If one you have placed is switched off, its place stays on your dashboard and says so, and the widget comes back as soon as it is made available again. You can remove it in the meantime.
 
+On the organization’s dashboard, a widget you cannot use is left out for you. Two people in the same organization can therefore see different widgets there.
+
 ## On a smaller screen
 
 [Section titled “On a smaller screen”](#on-a-smaller-screen)
